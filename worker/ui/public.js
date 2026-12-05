@@ -23,9 +23,9 @@ const fallback = {
     'DKASU is a diversified technology, commerce and business services brand operated by WAKA Marketplace Limited.',
   founderName: 'Kasule Denis',
   founderAlternateName: 'Denis Kasule',
-  founderTitle: 'Founder & CEO of DKASU | Technology Entrepreneur | Software Developer',
+  founderTitle: 'Serial Entrepreneur | Founder & CEO of DKASU | Full-Stack Software Engineer',
   founderBio:
-    'Kasule Denis is a Ugandan entrepreneur, software developer and Founder & CEO of DKASU, a diversified technology, commerce and business services brand operated by WAKA Marketplace Limited. Through DKASU, he leads the development and expansion of specialized business divisions covering information technology, computer equipment, point-of-sale systems, software development, security solutions, international travel consultancy and agricultural export logistics. His vision is to build a globally connected African enterprise that combines technology, innovation and international commercial opportunities.',
+    'Kasule Denis is a Ugandan serial entrepreneur, full-stack software engineer and Founder & CEO of DKASU, a diversified technology, commerce and business services brand operated by WAKA Marketplace Limited.\n\nWith a Bachelor of Technology in Computer Engineering from Ndejje University, his professional background combines software engineering, telecommunications, entrepreneurship, business development and technology innovation.\n\nBefore establishing DKASU, he worked in enterprise IT support at Ooredoo in Qatar and founded and developed multiple businesses, including ventures in technology retail that he subsequently sold.\n\nWhile residing in Italy, he founded DKASU in December 2025 with a vision to connect African enterprise with global technology, commerce and international opportunities.\n\nToday, he leads the development and expansion of DKASU\'s six specialized business divisions while actively contributing to software engineering, digital product development and business technology solutions, including DKASU POS.\n\nBased in Italy, with corporate operations in Kampala, Uganda, his work focuses on building sustainable businesses, developing practical technology solutions and establishing international commercial relationships.',
   slogan: 'Connecting Technology, Business and Global Opportunities.',
   legalName: 'WAKA Marketplace Limited',
   brandName: 'DKASU',
@@ -672,7 +672,7 @@ function homePage() {
     </section>
     <section class="section about-layout">
       <div><span class="eyebrow dark">FOUNDER</span><h2>${esc(site.founderName)}</h2></div>
-      <div><p><strong>${esc(site.founderTitle)}</strong></p><p>${esc(site.founderBio)}</p><a class="inline-link" href="/founder">Meet the founder ${icon('arrow', 16)}</a></div>
+      <div><p><strong>${esc(site.founderTitle)}</strong></p>${paragraphsHtml(String(site.founderBio || '').split(/\n\s*\n/)[0] || site.founderBio)}<a class="inline-link" href="/founder">Meet the founder ${icon('arrow', 16)}</a></div>
     </section>
     <section class="contact-band">
       <span class="eyebrow dark">LET’S CONNECT</span>
@@ -930,7 +930,7 @@ function founderPage() {
     </section>
     <section class="section about-layout">
       <div><span class="eyebrow dark">BIOGRAPHY</span><h2>Leadership at DKASU.</h2></div>
-      <div><p>${esc(site.founderBio)}</p><p>His work connects practical technology development with the growth of specialized commercial services from Uganda into international markets.</p></div>
+      <div>${paragraphsHtml(site.founderBio)}</div>
     </section>
     <section class="story-band">
       <div><span class="eyebrow">VISION</span><h2>A globally connected African enterprise.</h2><p>The founder’s stated vision is to build an enterprise that combines technology, innovation and international commercial opportunities.</p></div>

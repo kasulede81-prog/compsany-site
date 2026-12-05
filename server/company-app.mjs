@@ -248,7 +248,11 @@ const mergeSite = (saved = {}, divisionRows = null) => {
   if (!next.contactAddress || /Namasuba/i.test(next.contactAddress)) next.contactAddress = CORPORATE.uganda.physical;
   if (!next.contactPostal || /Namasuba/i.test(next.contactPostal)) next.contactPostal = CORPORATE.uganda.postal;
   if (!next.founderName) next.founderName = CORPORATE.founder.primaryName;
-  if (!next.founderBio) next.founderBio = CORPORATE.founder.biography;
+  // Always publish the approved founder identity (SSR, /api/public, admin bootstrap).
+  next.founderTitle = CORPORATE.founder.jobTitle;
+  next.founderBio = CORPORATE.founder.biography;
+  next.founderAlternateName = next.founderAlternateName || CORPORATE.founder.alternateName;
+  next.founderSameAs = Array.isArray(CORPORATE.founder.sameAs) ? [...CORPORATE.founder.sameAs] : [];
   if (!next.slogan) next.slogan = CORPORATE.slogan;
   if (!next.legalName || /Waka Marketplace Limited/i.test(next.legalName) && next.legalName !== CORPORATE.legalName) {
     next.legalName = CORPORATE.legalName;
@@ -257,10 +261,18 @@ const mergeSite = (saved = {}, divisionRows = null) => {
   const fromDb =
     Array.isArray(divisionRows) && divisionRows.length ? divisionRows.map(normalizeDivision) : [];
   const byId = new Map(fromDb.map((s) => [s.id, s]));
-  // Always expose the full approved public catalog; DB rows may patch display fields.
+  // Always expose the full approved public catalog. Legacy `divisions` rows must not
+  // override corporate titles, summaries, kind, slugs or verification flags.
   const catalog = services
     .filter((s) => publicServiceIds.has(s.id))
-    .map((s) => ({ ...s, ...(byId.get(s.id) || {}) }));
+    .map((s) => {
+      const row = byId.get(s.id) || {};
+      return {
+        ...s,
+        sortOrder: row.sortOrder ?? s.sortOrder,
+        websiteUrl: s.websiteUrl || row.websiteUrl || '',
+      };
+    });
 
   const edits = Array.isArray(saved.services) ? saved.services : [];
   next.services = catalog.map((s) => {
@@ -269,10 +281,16 @@ const mergeSite = (saved = {}, divisionRows = null) => {
       edits.find((x) => LEGACY_SERVICE_ID_MAP[x.id] === s.id) ||
       {};
     const old = legacyServices[s.id] || legacyServices[Object.keys(LEGACY_SERVICE_ID_MAP).find((k) => LEGACY_SERVICE_ID_MAP[k] === s.id)];
+    const editSummary = edit.summary ? String(edit.summary).slice(0, 500) : '';
+    const summaryObsolete =
+      !editSummary ||
+      editSummary === old?.[1] ||
+      /DkasuLogistic/i.test(editSummary) ||
+      /future shipping and logistics/i.test(editSummary);
     return {
       ...s,
       title: edit.title && edit.title !== old?.[0] ? String(edit.title).slice(0, 120) : s.title,
-      summary: edit.summary && edit.summary !== old?.[1] ? String(edit.summary).slice(0, 500) : s.summary,
+      summary: summaryObsolete ? s.summary : editSummary,
       websiteUrl:
         Number(saved.linksVersion) >= 1 ? edit.websiteUrl ?? s.websiteUrl : edit.websiteUrl || s.websiteUrl,
       eyebrow: s.eyebrow,

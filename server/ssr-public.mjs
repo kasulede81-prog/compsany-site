@@ -16,6 +16,15 @@ export function esc(value) {
     .replace(/'/g, '&#39;');
 }
 
+export function paragraphsHtml(text) {
+  return String(text || '')
+    .split(/\n\s*\n/)
+    .map((part) => part.trim())
+    .filter(Boolean)
+    .map((part) => `<p>${esc(part)}</p>`)
+    .join('');
+}
+
 function crumbs(meta) {
   if (!meta?.breadcrumbs?.length) return '';
   const parts = meta.breadcrumbs
@@ -103,10 +112,10 @@ function homeBody(site) {
   )}</div></section><section class="spotlight-section" id="featured"><div class="spotlight-heading"><span class="eyebrow dark">FEATURED SOLUTIONS</span><h2>Software and computers with clear visibility.</h2><p>DKASU POS and Computer Arena remain important public offerings within a broader diversified brand.</p></div><div class="spotlight-grid"><article class="spotlight-card"><div class="spotlight-copy"><h3>DKASU Computer Arena</h3><p>New, refurbished, UK-used and Dubai-used computers and accessories for Uganda. Confirm availability with the team.</p><a class="spotlight-button" href="/services/computer-arena">Computer Arena overview</a> <a class="spotlight-secondary" href="https://computer.dkasu.com" rel="noopener noreferrer">computer.dkasu.com</a></div></article><article class="spotlight-card"><div class="spotlight-copy"><h3>DKASU POS</h3><p>Point-of-sale and business management software for retail and restaurants, with loyalty tools in the POS portfolio.</p><a class="spotlight-button" href="/services/pos">POS overview</a> <a class="spotlight-secondary" href="https://pos.dkasu.com" rel="noopener noreferrer">pos.dkasu.com</a></div></article></div></section><section class="section"><div class="section-title"><div><span class="eyebrow dark">CAPABILITIES</span><h2>Technology and commercial services.</h2></div><p>From computer equipment and POS systems to software development, CCTV, travel consultancy and agricultural export logistics.</p></div></section><section class="story-band"><div><span class="eyebrow">INTERNATIONAL FOCUS</span><h2>Uganda base. International reach.</h2><p>DKASU operates from Uganda and maintains an international contact location in Rome, Italy. Export logistics and travel consultancy support connections to regional and global markets subject to applicable rules.</p><a class="light-btn" href="/about">About the company</a></div></section><section class="section about-layout"><div><span class="eyebrow dark">LEADERSHIP</span><h2>Founder &amp; CEO</h2></div><div><p><strong>${esc(
     CORPORATE.founder.primaryName,
   )}</strong> — ${esc(
-    CORPORATE.founder.jobTitleShort,
+    CORPORATE.founder.jobTitle,
   )}.</p><p>${esc(
-    CORPORATE.founder.biography.slice(0, 280),
-  )}…</p><a class="inline-link" href="/founder">Founder profile</a></div></section><section class="contact-band"><span class="eyebrow dark">ENQUIRE</span><h2>${esc(
+    CORPORATE.founder.biography.split(/\n\s*\n/)[0] || CORPORATE.founder.biography,
+  )}</p><a class="inline-link" href="/founder">Founder profile</a></div></section><section class="contact-band"><span class="eyebrow dark">ENQUIRE</span><h2>${esc(
     site.contactTitle || defaults.contactTitle,
   )}</h2><p>${esc(
     site.contactText || defaults.contactText,
@@ -188,9 +197,9 @@ function founderBody(site, meta) {
     name,
   )}</h1><p class="founder-title">${esc(title)}</p><p>Also known as ${esc(
     site.founderAlternateName || f.alternateName,
-  )}.</p></section><section class="section about-layout"><div><span class="eyebrow dark">BIOGRAPHY</span><h2>Leadership at DKASU</h2></div><div><p>${esc(
+  )}.</p></section><section class="section about-layout"><div><span class="eyebrow dark">BIOGRAPHY</span><h2>Leadership at DKASU</h2></div><div>${paragraphsHtml(
     bio,
-  )}</p><p>His vision is to build a globally connected African enterprise that combines technology, innovation and international commercial opportunities.</p></div></section><section class="section"><div class="section-title"><div><span class="eyebrow dark">DIVISIONS</span><h2>Business areas led under DKASU</h2></div></div><div class="solution-grid">${divisionCards(
+  )}</div></section><section class="section"><div class="section-title"><div><span class="eyebrow dark">DIVISIONS</span><h2>Business areas led under DKASU</h2></div></div><div class="solution-grid">${divisionCards(
     primaryDivisions(),
   )}</div></section>${
     profiles

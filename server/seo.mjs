@@ -21,7 +21,7 @@ export const BRAND = {
   foundingDate: CORPORATE.established,
   founderName: CORPORATE.founder.primaryName,
   founderAlternateName: CORPORATE.founder.alternateName,
-  founderJobTitle: CORPORATE.founder.jobTitleShort,
+  founderJobTitle: CORPORATE.founder.jobTitle,
   founderSameAs: [...CORPORATE.founder.sameAs],
   logoPath: CORPORATE.logoPath,
   ogImagePath: CORPORATE.ogImagePath,

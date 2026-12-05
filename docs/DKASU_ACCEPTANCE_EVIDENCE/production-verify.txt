@@ -1,0 +1,41 @@
+DKASU production verification 2026-12-05T22:34:12Z
+deploy=dpl_HSXPHgBm7Zd5QvFBMMxxL8sbN6kq
+prior_rollback=dpl_FqFaaLNv3D1QaE2DYeRhV9b6rc8f
+corporate_pre_hotfix=dpl_BCK9jShmSD3SwAyfXpLzS9Lye9d4
+git_main=03d0b898ab2c446c34e6c427b03db4473917aa03
+git_release=f7bc4f9857290ed3b97d507b15a452767a361a56
+--- sitemap ---
+    <loc>https://www.dkasu.com/</loc>
+    <loc>https://www.dkasu.com/about</loc>
+    <loc>https://www.dkasu.com/services</loc>
+    <loc>https://www.dkasu.com/products</loc>
+    <loc>https://www.dkasu.com/founder</loc>
+    <loc>https://www.dkasu.com/contact</loc>
+    <loc>https://www.dkasu.com/services/computer-arena</loc>
+    <loc>https://www.dkasu.com/services/pos</loc>
+    <loc>https://www.dkasu.com/services/digital</loc>
+    <loc>https://www.dkasu.com/services/vision</loc>
+    <loc>https://www.dkasu.com/services/consultants</loc>
+    <loc>https://www.dkasu.com/services/logistics</loc>
+    <loc>https://www.dkasu.com/services/loyalty</loc>
+--- divisions HEAD ---
+200 /
+200 /founder
+200 /products
+200 /contact
+200 /services
+200 /services/computer-arena
+200 /services/pos
+200 /services/digital
+200 /services/vision
+200 /services/consultants
+200 /services/logistics
+200 /services/loyalty
+200 /privacy
+200 /terms
+200 /og-image.png
+--- logistic ---
+HTTP/2 301 
+location: /services/logistics
+HTTP/2 301 
+location: /services/logistics
