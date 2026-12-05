@@ -456,6 +456,13 @@ export async function handleCompanyRequest(request, envInput = process.env, opti
     });
   }
 
+  if (path === '/robots.txt' && isReadMethod(request.method)) {
+    return textResponse(robotsTxt(), 'text/plain; charset=utf-8');
+  }
+  if (path === '/sitemap.xml' && isReadMethod(request.method)) {
+    return textResponse(sitemapXml(), 'application/xml; charset=utf-8');
+  }
+
   if (isReadMethod(request.method)) {
     const asset = servePublicAsset(path);
     if (asset) {
@@ -464,13 +471,6 @@ export async function handleCompanyRequest(request, envInput = process.env, opti
       }
       return asset;
     }
-  }
-
-  if (path === '/robots.txt' && isReadMethod(request.method)) {
-    return textResponse(robotsTxt(), 'text/plain; charset=utf-8');
-  }
-  if (path === '/sitemap.xml' && isReadMethod(request.method)) {
-    return textResponse(sitemapXml(), 'application/xml; charset=utf-8');
   }
 
   if (isPublicHtmlPath(path) && isReadMethod(request.method)) {
