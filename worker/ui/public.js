@@ -1,40 +1,1174 @@
-const fallback={heroKicker:'DKASU SOFTWARE & BUSINESS SOLUTIONS',heroTitle:'Business software, computers and IT for Uganda.',heroText:'DKASU develops practical technology for shops and growing businesses — POS software, computers, website development and IT services — with a contact location in Rome, Italy.',heroImage:'',aboutTitle:'Technology for people and business.',aboutText:'DKASU is the commercial brand of Waka Marketplace Limited. We deliver business software and POS systems, computer hardware and IT services, website development, digital loyalty tools and related technology services across Uganda and Italy.',contactTitle:'What can we help you find?',contactText:'Tell us what you need and the DKASU team can follow up.',contactWhatsApp:'+256 765 146 177',contactWhatsAppLink:'https://wa.me/message/5KOFXON5IJYMJ1',contactEmail:'support@waka.ug',contactInternationalEmail:'intl@dkasu.com',contactItalyPhone:'+39 353 207 6882',contactItalyAddress:'Via Bernardino Alimena 31B, 00173 Roma (RM), Italy',contactAddress:'Namasuba, Entebbe Road, Kampala, Uganda',contactPostal:'P.O. Box 209034, Namasuba, Entebbe Road, Kampala, Uganda',contactHours:'Monday–Friday 8:00 AM–6:00 PM · Saturday 10:00 AM–4:00 PM · Sunday closed',footerText:'DKASU is the commercial brand of Waka Marketplace Limited.',services:[{id:'Dkasu Computer Arena',slug:'computer-arena',eyebrow:'COMPUTERS & ACCESSORIES',title:'Computers for every next step.',summary:'Shop refurbished and new laptops, desktops and computer accessories through DKASU Computer Arena.',icon:'monitor',status:'Current',websiteUrl:'https://computer.dkasu.com'},{id:'DkasuPOS',slug:'pos',eyebrow:'BUSINESS SOFTWARE',title:'DKASU POS — run your business with clarity.',summary:'Offline-first POS and business management for retail, restaurants, pharmacies and supermarkets — sales, inventory, staff, reporting and loyalty.',icon:'panels',status:'Current',websiteUrl:'https://pos.dkasu.com'},{id:'DkasuLoyalty',slug:'loyalty',eyebrow:'BUSINESS SOFTWARE',title:'Stay connected to your customers.',summary:'Loyalty software for customer engagement.',icon:'gift',status:'Current',websiteUrl:'https://loyalty.dkasu.com'},{id:'DkasuVision',slug:'vision',eyebrow:'CCTV SERVICES',title:'A clearer view of what matters.',summary:'CCTV installation services for homes and businesses. Independent website not yet published.',icon:'camera',status:'Current',websiteUrl:''},{id:'DkasuLogistic',slug:'logistic',eyebrow:'SHIPPING & LOGISTICS',title:'Logistics that keeps business moving.',summary:'DkasuLogistic provides shipping and logistics services.',icon:'truck',status:'In production'}],sections:[]};
-const pageSeo={
- '/':{title:'DKASU | Business Software, POS Systems & IT Solutions Uganda',description:'DKASU provides POS software, inventory management, computers, website development and IT solutions for businesses in Uganda.'},
- '/products':{title:'Products & Services | DKASU Computers, POS & IT',description:'Explore DKASU Computer Arena, DKASU POS, loyalty tools, CCTV installation, logistics and digital services for Ugandan businesses.'},
- '/about':{title:'About DKASU | Software, Computers & Waka Marketplace Limited',description:'DKASU is the commercial brand of Waka Marketplace Limited — business software, computers, digital services and IT solutions in Uganda and Italy.'},
- '/contact':{title:'Contact DKASU | Uganda & Italy',description:'Contact DKASU in Kampala, Uganda or Rome, Italy — WhatsApp, email, or enquiry form for computers, POS software, and IT services.'},
- '/services/computer-arena':{title:'DKASU Computers | Computer Arena Uganda',description:'Shop refurbished and new laptops, desktops and computer accessories in Uganda through DKASU Computer Arena — computer.dkasu.com.'},
- '/services/pos':{title:'DKASU POS | Offline Business Management Software Uganda',description:'DKASU POS is offline-first POS software for retail, restaurants, pharmacies and supermarkets — sales, inventory, staff, reporting and loyalty.'},
- '/services/loyalty':{title:'DKASU Loyalty | Customer Engagement Software',description:'DKASU Loyalty helps businesses stay connected to customers with digital loyalty tools that integrate with DKASU POS.'},
- '/services/vision':{title:'DKASU Vision | CCTV Installation Uganda',description:'DKASU Vision provides CCTV installation services for homes and businesses in Uganda.'},
- '/services/logistic':{title:'DKASU Logistic | Shipping & Logistics',description:'DKASU Logistic provides shipping and logistics services for business movement needs.'}
+const fallback = {
+  heroKicker: 'DKASU TECHNOLOGY, COMMERCE & BUSINESS SERVICES',
+  heroTitle: 'Connecting Technology, Business and Global Opportunities',
+  heroText:
+    'DKASU brings together technology, commerce and specialized business services to support individuals, businesses and organizations in Uganda and international markets.',
+  heroImage: '',
+  aboutTitle: 'Technology, commerce and global opportunities.',
+  aboutText:
+    'DKASU is a diversified technology, commerce and business services brand operated by WAKA Marketplace Limited, based in Uganda. Through its specialized business divisions, DKASU provides computer equipment, point-of-sale systems, software development, security solutions, international travel consultancy and agricultural export logistics. The brand combines technology, innovation and practical business solutions to serve individuals, businesses and organizations in Uganda and international markets. DKASU continues to expand its portfolio, connecting African businesses and communities with digital solutions, commercial opportunities and global markets.',
+  contactTitle: 'How can DKASU help?',
+  contactText:
+    'Send a corporate enquiry or select a business division. Product-specific support channels remain available where published.',
+  contactEmail: 'info@dkasu.com',
+  contactInternationalEmail: 'intl@dkasu.com',
+  contactWhatsApp: '+256 765 146 177',
+  contactWhatsAppLink: '',
+  contactItalyPhone: '+39 353 207 6882',
+  contactItalyAddress: 'Via Bernardino Alimena 31B, 00173 Roma (RM), Italy',
+  contactAddress: 'Conerston Plaza, Shop EF-78, Kampala, Uganda',
+  contactPostal: 'P.O. Box 209034, Kampala, Uganda',
+  contactHours: '',
+  footerText:
+    'DKASU is a diversified technology, commerce and business services brand operated by WAKA Marketplace Limited.',
+  founderName: 'Kasule Denis',
+  founderAlternateName: 'Denis Kasule',
+  founderTitle: 'Founder & CEO of DKASU | Technology Entrepreneur | Software Developer',
+  founderBio:
+    'Kasule Denis is a Ugandan entrepreneur, software developer and Founder & CEO of DKASU, a diversified technology, commerce and business services brand operated by WAKA Marketplace Limited. Through DKASU, he leads the development and expansion of specialized business divisions covering information technology, computer equipment, point-of-sale systems, software development, security solutions, international travel consultancy and agricultural export logistics. His vision is to build a globally connected African enterprise that combines technology, innovation and international commercial opportunities.',
+  slogan: 'Connecting Technology, Business and Global Opportunities.',
+  legalName: 'WAKA Marketplace Limited',
+  brandName: 'DKASU',
+  founderSameAs: ['https://www.linkedin.com/in/kasule-denis-6395b3373'],
+  services: [
+    {
+      id: 'Dkasu Computer Arena',
+      slug: 'computer-arena',
+      displayName: 'DKASU Computer Arena',
+      eyebrow: 'COMPUTERS & ACCESSORIES',
+      title: 'Computers, laptops and IT equipment for Uganda.',
+      summary:
+        'Brand-new, UK-used, Dubai-used and refurbished computers, accessories, peripherals and technical services for individuals and businesses.',
+      fullDescription:
+        'DKASU Computer Arena supplies brand-new computers and laptops, UK-used and Dubai-used computers, refurbished systems, desktops, accessories, peripherals and IT equipment. The division also supports computer repairs, technical services and retail or wholesale business equipment enquiries. Product listings describe condition accurately; availability should be confirmed with the team.',
+      offerings: [
+        'Brand-new computers and laptops',
+        'UK-used and Dubai-used computers',
+        'Refurbished computers and desktops',
+        'Accessories, peripherals and IT equipment',
+        'Repairs and technical services',
+        'Business supply and wholesale enquiries',
+      ],
+      icon: 'monitor',
+      status: 'Current',
+      kind: 'primary',
+      websiteUrl: 'https://computer.dkasu.com',
+    },
+    {
+      id: 'DkasuPOS',
+      slug: 'pos',
+      displayName: 'DKASU POS',
+      eyebrow: 'POINT OF SALE & BUSINESS SOFTWARE',
+      title: 'POS software and business management for growing shops.',
+      summary:
+        'Point-of-sale software and hardware support for retail and restaurants, with inventory, sales, reporting, offline-capable workflows where supported, setup and training.',
+      fullDescription:
+        'DKASU POS provides point-of-sale software, POS hardware guidance, retail and restaurant business management, inventory and sales management, business reporting, offline-capable solutions where supported by the product, installation, setup and training. DKASU Loyalty is a software product within the DKASU POS portfolio, not a separate primary division.',
+      offerings: [
+        'POS software for retail and restaurants',
+        'POS hardware guidance',
+        'Inventory and sales management',
+        'Business reporting',
+        'Offline-capable workflows where supported',
+        'Installation, setup and training',
+        'Customer loyalty solutions (DKASU Loyalty)',
+      ],
+      icon: 'panels',
+      status: 'Current',
+      kind: 'primary',
+      websiteUrl: 'https://pos.dkasu.com',
+    },
+    {
+      id: 'Dkasu Digital',
+      slug: 'digital',
+      displayName: 'DKASU Digital',
+      eyebrow: 'SOFTWARE & DIGITAL SERVICES',
+      title: 'Websites, apps and custom software development.',
+      summary:
+        'Professional website design and development, web and mobile applications, e-commerce and custom business software for organizations in Uganda and beyond.',
+      fullDescription:
+        'DKASU Digital delivers professional website design and development, web application development, mobile application development, custom software, e-commerce websites, business software solutions and digital transformation services. Project outcomes depend on agreed scope; completed client portfolios are published only when approved.',
+      offerings: [
+        'Website design and development',
+        'Web and mobile application development',
+        'Custom software development',
+        'E-commerce websites',
+        'Business software solutions',
+        'Digital transformation services',
+      ],
+      icon: 'code',
+      status: 'Current',
+      kind: 'primary',
+      websiteUrl: '',
+    },
+    {
+      id: 'DkasuVision',
+      slug: 'vision',
+      displayName: 'DKASU Vision',
+      eyebrow: 'CCTV & SECURITY',
+      title: 'CCTV installation and video surveillance solutions.',
+      summary:
+        'CCTV camera installation, surveillance systems and equipment supply for homes and businesses in Uganda, with configuration and technical support where offered.',
+      fullDescription:
+        'DKASU Vision provides CCTV camera installation, video surveillance systems, residential and commercial security camera solutions, CCTV equipment supply, system configuration and maintenance or technical support where offered.',
+      offerings: [
+        'CCTV camera installation',
+        'Video surveillance systems',
+        'Residential and commercial security cameras',
+        'CCTV equipment supply',
+        'System configuration',
+        'Maintenance and technical support where offered',
+      ],
+      icon: 'camera',
+      status: 'Current',
+      kind: 'primary',
+      websiteUrl: 'https://vision.dkasu.com',
+    },
+    {
+      id: 'Dkasu Consultants',
+      slug: 'consultants',
+      displayName: 'DKASU Consultants',
+      eyebrow: 'TRAVEL CONSULTANCY',
+      title: 'International travel and visa application assistance.',
+      summary:
+        'Private consultancy for tourist, business and visitor visa application guidance and document preparation — not an embassy and not a guarantee of visa approval.',
+      fullDescription:
+        'DKASU Consultants provides international travel consultancy and visa application assistance, including tourist, business and visitor visa process guidance, document preparation guidance and travel-related administrative assistance for destinations worldwide, subject to destination-specific requirements.',
+      offerings: [
+        'International travel consultancy',
+        'Tourist, business and visitor visa application assistance',
+        'Application process and requirement guidance',
+        'Document preparation guidance',
+        'Travel-related administrative assistance',
+      ],
+      disclaimers: [
+        'DKASU Consultants is a private consultancy service.',
+        'It is not an embassy, consulate or immigration authority.',
+        'It does not issue visas and does not guarantee visa approval.',
+        'It does not control embassy decisions or processing timelines.',
+        'It does not provide immigration legal representation, employment recruitment or asylum services.',
+      ],
+      icon: 'globe',
+      status: 'Current',
+      kind: 'primary',
+      websiteUrl: '',
+    },
+    {
+      id: 'Dkasu Logistics',
+      slug: 'logistics',
+      displayName: 'DKASU Logistics',
+      eyebrow: 'EXPORT LOGISTICS',
+      title: 'African food and agricultural export logistics from Uganda.',
+      summary:
+        'Export logistics coordination for African food, fruit and agricultural products from Uganda toward UAE and European markets, subject to customs and destination rules.',
+      fullDescription:
+        'DKASU Logistics coordinates African food export logistics, fruit export logistics, agricultural product export coordination and international commercial shipment enquiries, including export logistics from Uganda to the United Arab Emirates and European markets, plus buyer and supplier coordination relating to approved export activities. Shipments remain subject to applicable customs, phytosanitary, food safety and destination-country import requirements. Operational status does not imply specific licences, completed shipment guarantees, owned fleets or cold-chain facilities.',
+      offerings: [
+        'African food and fruit export logistics',
+        'Agricultural product export coordination',
+        'Uganda to UAE food export enquiries',
+        'Uganda to Europe agricultural export enquiries',
+        'Buyer and supplier coordination for approved exports',
+      ],
+      disclaimers: [
+        'Shipments are subject to applicable customs, phytosanitary, food safety and destination-country import requirements.',
+        'Operational status does not imply specific export licences, owned fleets, cold-chain facilities or guaranteed delivery schedules.',
+      ],
+      icon: 'truck',
+      status: 'Current',
+      kind: 'primary',
+      websiteUrl: '',
+    },
+    {
+      id: 'DkasuLoyalty',
+      slug: 'loyalty',
+      displayName: 'DKASU Loyalty',
+      eyebrow: 'POS PORTFOLIO PRODUCT',
+      title: 'Customer loyalty tools within the DKASU POS portfolio.',
+      summary:
+        'Digital customer loyalty software that works with DKASU POS — a product offering, not a seventh primary business division.',
+      fullDescription:
+        'DKASU Loyalty helps businesses stay connected to customers with digital loyalty tools that integrate with DKASU POS. It is an existing software product within the DKASU POS portfolio.',
+      offerings: [
+        'Digital loyalty programmes',
+        'Customer engagement tools',
+        'Integration with DKASU POS',
+      ],
+      icon: 'gift',
+      status: 'Current',
+      kind: 'product',
+      websiteUrl: 'https://loyalty.dkasu.com',
+    },
+  ],
+  sections: [],
 };
-let site=fallback,items=[];const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const safeUrl=x=>/^https:\/\//i.test(x||'')?esc(x):'';const path=location.pathname;
-function applyDocumentSeo(){const meta=pageSeo[path]||pageSeo['/'];if(meta?.title)document.title=meta.title;const desc=document.querySelector('meta[name="description"]');if(desc&&meta?.description)desc.setAttribute('content',meta.description);}
-const iconPaths={monitor:'<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>',panels:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 9v12M13 13h4M13 17h4"/>',gift:'<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v9h14v-9M12 8v13M12 8c-2.8 0-5-1.1-5-3a2 2 0 0 1 2-2c2 0 3 2.5 3 5Zm0 0c2.8 0 5-1.1 5-3a2 2 0 0 0-2-2c-2 0-3 2.5-3 5Z"/>',camera:'<path d="M14 4h-4l-2 2H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-4l-2-2Z"/><circle cx="12" cy="13" r="3"/>',truck:'<path d="M3 6h11v11H3zM14 10h4l3 3v4h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="18" cy="18" r="2"/>',sparkles:'<path d="m12 3 1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7L12 3ZM5 17l.7 1.3L7 19l-1.3.7L5 21l-.7-1.3L3 19l1.3-.7L5 17Z"/>',message:'<path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-4-.9L3 21l1.9-5.5a9 9 0 0 1-.9-4A8.5 8.5 0 0 1 12.5 3 8.5 8.5 0 0 1 21 11.5Z"/><path d="M8 11h8M8 14h5"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',arrow:'<path d="M5 19 19 5M8 5h11v11"/>',shield:'<path d="m12 22 7-4V6l-7-4-7 4v12l7 4Z"/><path d="m9 12 2 2 4-4"/>',laptop:'<rect x="4" y="4" width="16" height="12" rx="1"/><path d="M2 20h20l-2-4H4l-2 4Z"/>',package:'<path d="m12 2 9 5-9 5-9-5 9-5ZM3 7v10l9 5 9-5V7M12 12v10"/>',arrowRight:'<path d="M4 12h16m-6-6 6 6-6 6"/>',check:'<path d="m5 12 4 4L19 6"/>',pin:'<path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>',mail:'<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 7 9-7"/>',phone:'<path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.4 2.8a2 2 0 0 1-.6 1.8L7.1 10a16 16 0 0 0 6.9 6.9l1.7-1.8a2 2 0 0 1 1.8-.6l2.8.4a2 2 0 0 1 1.7 2Z"/>',menu:'<path d="M4 7h16M4 12h16M4 17h16"/>'};
-const icon=(name,size=25)=>`<svg class="line-icon" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${iconPaths[name]||iconPaths.sparkles}</svg>`;
-const waUrl=subject=>{if(/^https:\/\/wa\.me\/message\/[A-Za-z0-9]+$/.test(site.contactWhatsAppLink||''))return site.contactWhatsAppLink;const digits=String(site.contactWhatsApp||'').replace(/\D/g,'');return digits?`https://wa.me/${digits}?text=${encodeURIComponent(`Hello Dkasu, I would like to ask about ${subject}.`)}`:'/contact'};
-function header(){return `<header class="site-header"><a href="/" class="brand-image-link" aria-label="DKASU home"><img class="brand-logo" src="${SITE_LOGO_LIGHT}" alt="DKASU"></a><nav class="site-nav" aria-label="Main navigation"><a href="/#featured">Software &amp; computers</a><a href="/services/pos">DKASU POS</a><a href="/services/computer-arena">Computers</a><a href="/products">Products</a><a href="/about">Company</a><a href="/contact">Contact</a></nav><a class="header-cta" href="${waUrl('DKASU services')}" target="_blank" rel="noopener noreferrer">WhatsApp us ${icon('arrow',16)}</a><button class="menu-toggle" aria-label="Open menu" aria-expanded="false">${icon('menu',26)}</button></header>`}
-function footer(){return `<footer class="site-footer"><div class="footer-top"><div><a class="brand-image-link" href="/"><img class="brand-logo footer-logo" src="${SITE_LOGO_DARK}" alt="DKASU"></a><p>${esc(site.footerText)}</p></div><div class="footer-links"><div><strong>Explore</strong><a href="https://pos.dkasu.com" target="_blank" rel="noopener noreferrer">DKASU POS</a><a href="https://computer.dkasu.com" target="_blank" rel="noopener noreferrer">DKASU Computers</a><a href="/#solutions">Solutions</a><a href="/products">Products</a><a href="/about">Company</a></div><div><strong>Connect</strong><a href="/contact">Contact us</a><a href="${waUrl('DKASU services')}" target="_blank" rel="noopener noreferrer">WhatsApp ${esc(site.contactWhatsApp)}</a><a href="tel:${esc(String(site.contactItalyPhone||'').replace(/[^+\d]/g,''))}">Italy ${esc(site.contactItalyPhone)}</a><a href="mailto:${esc(site.contactInternationalEmail)}">${esc(site.contactInternationalEmail)}</a></div></div></div><div class="footer-bottom"><span>© ${new Date().getFullYear()} DKASU · Waka Marketplace Limited</span><span>Uganda · Italy</span></div></footer>`}
-function card(s,i){return `<a class="solution-card c${i+1}" href="/services/${esc(s.slug)}"><div class="card-top"><span class="card-icon">${icon(s.icon,28)}</span><span class="card-arrow">${icon('arrow',19)}</span></div><div><span class="eyebrow">${esc(s.eyebrow)}</span><h3>${esc(s.id)}</h3><p>${esc(s.summary)}</p><span class="card-link">Explore ${esc(s.id)} <span>${icon('arrowRight',16)}</span></span></div></a>`}
-function productCard(item){return `<article class="product-card">${safeUrl(item.imageUrl)?`<div class="product-image"><img src="${safeUrl(item.imageUrl)}" alt="" loading="lazy"></div>`:`<div class="product-abstract">${icon(item.service==='Dkasu Computer Arena'?'laptop':'package',72)}</div>`}<div class="product-body"><span class="eyebrow">${esc(item.category||item.service)}</span>${item.condition?`<span class="condition-badge">${esc(item.condition)}</span>`:''}<h3>${esc(item.name)}</h3><p>${esc(item.summary)}</p><div class="product-meta"><span>${esc(item.service)}</span><span>${esc(item.status)}</span></div><div class="product-actions">${safeUrl(item.websiteUrl)?`<a class="inline-link" href="${safeUrl(item.websiteUrl)}" target="_blank" rel="noopener noreferrer">Product website ${icon('arrow',16)}</a>`:`<span class="muted-link">Product website coming soon</span>`}<a class="whatsapp-text-link" href="${waUrl(item.name)}" target="_blank" rel="noopener noreferrer">Ask on WhatsApp ${icon('arrow',16)}</a></div></div></article>`}
-function directoryCard(s){return `<article class="directory-card"><div class="directory-top"><span class="directory-icon">${icon(s.icon,28)}</span><span class="directory-status">${esc(s.status)}</span></div><h3>${esc(s.id)}</h3><p>${esc(s.summary)}</p><div class="directory-links"><a href="/services/${esc(s.slug)}">Overview ${icon('arrowRight',16)}</a>${safeUrl(s.websiteUrl)?`<a href="${safeUrl(s.websiteUrl)}" target="_blank" rel="noopener noreferrer">Visit website ${icon('arrow',16)}</a>`:'<span>Website link to follow</span>'}<a class="directory-wa" href="${waUrl(s.id)}" target="_blank" rel="noopener noreferrer">WhatsApp ${icon('arrow',16)}</a></div></article>`}
-function home(){const currentServices=site.services;return `<main><section class="hero"><div class="hero-copy"><div class="hero-kicker"><span class="signal-dot"></span>${esc(site.heroKicker)}</div><h1>${esc(site.heroTitle)}</h1><p>${esc(site.heroText)}</p><div class="hero-actions"><a class="primary-btn" href="https://pos.dkasu.com" target="_blank" rel="noopener noreferrer">Explore DKASU POS <span>${icon('arrow',16)}</span></a><a class="text-btn" href="https://computer.dkasu.com" target="_blank" rel="noopener noreferrer">Shop computers <span>${icon('arrowRight',16)}</span></a></div><div class="hero-locations"><span>OPERATING ACROSS</span><strong>Italy</strong><i></i><strong>Uganda</strong></div></div><div class="hero-art">${safeUrl(site.heroImage)?`<img class="hero-photo" src="${safeUrl(site.heroImage)}" alt="Dkasu technology and services">`:`<div class="art-grid"></div><div class="device-screen"><div class="device-top"><span class="device-dot"></span><span>D / CONNECTED SERVICES</span><span>● ● ●</span></div><div class="device-content"><div class="screen-left"><div class="screen-kicker">ONE CONNECTED COMPANY</div><div class="screen-bars"><b></b><b></b><b></b></div><div class="screen-chart"><span></span><span></span><span></span><span></span><span></span></div></div><div class="screen-right"><div class="screen-orbit"><img src="${SITE_ICON}" alt=""></div></div></div></div><div class="floating-card card-a"><span>${icon('monitor',18)}</span><div><strong>Computer Arena</strong><small>Devices &amp; accessories</small></div></div><div class="floating-card card-b"><span>${icon('panels',18)}</span><div><strong>DKASU POS</strong><small>Offline-first software</small></div></div>`}</div></section><section class="trust-strip"><span>DKASU POS SOFTWARE</span><span>BRAND NEW COMPUTERS</span><span>UK &amp; DUBAI USED</span><span>WEBSITES · CCTV · LOGISTICS</span></section>${spotlight()}<section class="section solutions" id="solutions"><div class="section-title"><div><span class="eyebrow dark">OUR ECOSYSTEM</span><h2>One company.<br>Several ways forward.</h2></div><p>Dkasu brings complementary services together so you can find the right starting point for your technology or business needs.</p></div><div class="solution-grid">${currentServices.map(card).join('')}</div></section><div class="product-connect"><div><span class="eyebrow dark">EXPLORE EVERY SERVICE</span><h2>Find the right Dkasu product.</h2><p>Visit each service website or ask our team directly on WhatsApp.</p></div><div><a class="primary-btn" href="/products">View all products & websites ${icon('arrow',16)}</a><a class="text-btn" href="${waUrl('Dkasu products and services')}" target="_blank" rel="noopener noreferrer">WhatsApp ${esc(site.contactWhatsApp)} ${icon('arrowRight',16)}</a></div></div>${items.length?`<section class="section products-preview"><div class="section-title"><div><span class="eyebrow dark">THE CATALOG</span><h2>Explore our products<br>and offerings.</h2></div><a class="inline-link" href="/products">View all products ${icon('arrow',16)}</a></div><div class="product-grid">${items.slice(0,3).map(productCard).join('')}</div></section>`:''}<section class="story-band"><div><span class="eyebrow">OUR COMPANY</span><h2>${esc(site.aboutTitle)}</h2><p>${esc(site.aboutText)}</p><a class="light-btn" href="/about">Get to know us ${icon('arrow',16)}</a></div><div class="story-map"><span>ITALY</span><div class="map-line"><i></i><i></i></div><span>UGANDA</span><small>Connected across two markets</small></div></section>${site.sections.map(section).join('')}<section class="contact-band"><span class="eyebrow dark">LET’S CONNECT</span><h2>${esc(site.contactTitle)}</h2><p>${esc(site.contactText)}</p><a class="primary-btn" href="/contact">Contact Dkasu ${icon('arrow',16)}</a></section></main>`}
-function section(s){return `<section class="section custom-section"><span class="eyebrow dark">MORE FROM DKASU</span><h2>${esc(s.title)}</h2><p>${esc(s.text)}</p></section>`}
-function spotlight(){const computer=site.services.find(s=>s.id==='Dkasu Computer Arena')||fallback.services[0],pos=site.services.find(s=>s.id==='DkasuPOS')||fallback.services[1],posUrl=safeUrl(pos.websiteUrl)||'https://pos.dkasu.com';return `<section class="spotlight-section" id="featured"><div class="spotlight-heading"><span class="eyebrow dark">FEATURED DKASU PRODUCTS</span><h2>Software and computers, side by side.</h2><p>DKASU balances business software with computer hardware so shops and growing businesses can find the right starting point.</p></div><div class="spotlight-grid"><article class="spotlight-card spotlight-computer"><div class="spotlight-copy"><span class="spotlight-number">01 / COMPUTERS & ACCESSORIES</span><h3>DKASU<br>Computer Arena</h3><p>Shop refurbished and new laptops, desktops and accessories. Ask our team about current models and availability.</p><div class="spotlight-tags"><span>Refurbished</span><span>New</span><span>Europe &amp; UK</span><span>Accessories</span></div><div class="spotlight-actions"><a class="spotlight-button" href="${safeUrl(computer.websiteUrl)||`/services/${computer.slug}`}" ${safeUrl(computer.websiteUrl)?'target="_blank" rel="noopener noreferrer"':''}>Explore computers ${icon('arrow',18)}</a><a class="spotlight-secondary" href="/services/computer-arena">Computer overview</a></div></div><div class="spotlight-visual computer-visual" aria-hidden="true"><div class="laptop-screen"><div class="laptop-glow"></div><div class="screen-mark">DKASU<span>COMPUTER ARENA</span></div><div class="screen-rule"></div><div class="screen-caption">Built for what’s next.</div></div><div class="laptop-base"></div><div class="visual-chip chip-one">Brand new</div><div class="visual-chip chip-two">Europe &amp; UK sourced</div></div></article><article class="spotlight-card spotlight-pos"><div class="spotlight-copy"><span class="spotlight-number">02 / FLAGSHIP BUSINESS SOFTWARE</span><h3>DKASU POS</h3><p>Our flagship business management platform for retailers, restaurants, pharmacies and supermarkets — sales, inventory, staff, reporting and receipt printing in one connected offline-first system.</p><div class="spotlight-tags"><span>Offline-first</span><span>Inventory</span><span>Staff &amp; shifts</span><span>Reporting</span><span>Loyalty</span></div><div class="spotlight-actions"><a class="spotlight-button" href="${posUrl}" target="_blank" rel="noopener noreferrer">Explore DKASU POS ${icon('arrow',18)}</a><a class="spotlight-secondary" href="/services/pos">POS overview</a></div></div><div class="spotlight-visual pos-visual" aria-hidden="true"><div class="pos-screen"><div class="pos-screen-top"><b>DKASU<span>POS</span></b><i></i><i></i><i></i></div><div class="pos-screen-body"><div class="pos-side"><span></span><span></span><span></span><span></span></div><div class="pos-content"><small>Business overview</small><div class="pos-stats"><span></span><span></span><span></span></div><div class="pos-graph"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="pos-lines"><span></span><span></span><span></span></div></div></div></div><div class="visual-chip pos-chip">Offline-first operations</div></div></article></div></section>`}
-function computerChoices(){return `<div class="computer-choices"><div class="computer-choice"><span>${icon('sparkles',25)}</span><strong>Brand new</strong><p>Explore new computers and accessories.</p></div><div class="computer-choice"><span>${icon('laptop',25)}</span><strong>Refurbished</strong><p>Ask about refurbished laptops and computers tested in Kampala.</p></div><div class="computer-choice"><span>${icon('package',25)}</span><strong>Europe &amp; UK</strong><p>Ask about devices sourced from Europe and the UK.</p></div></div>`}
-function servicePage(s){
- const own=items.filter(i=>i.service===s.id),computers=s.id==='Dkasu Computer Arena',logistics=s.id==='DkasuLogistic',pos=s.id==='DkasuPOS';
- const posFeatures=`<div class="detail-features pos-capability-grid"><div><span>${icon('panels',23)}</span><h3>Sales &amp; checkout</h3><p>Record sales, take payments and issue receipts for everyday shop counters.</p></div><div><span>${icon('package',23)}</span><h3>Inventory &amp; purchasing</h3><p>Track stock, purchasing and product movement across your business.</p></div><div><span>${icon('globe',23)}</span><h3>Offline-first operations</h3><p>Keep supported selling workflows running during internet interruptions, then sync when connectivity returns.</p></div><div><span>${icon('monitor',23)}</span><h3>Retail &amp; supermarket</h3><p>Practical tools for shops and supermarket counters that need fast lookup and stock control.</p></div><div><span>${icon('sparkles',23)}</span><h3>Restaurant &amp; hospitality</h3><p>Hospitality workflows for restaurants and similar food businesses are available in DKASU POS.</p></div><div><span>${icon('check',23)}</span><h3>Pharmacy workflows</h3><p>Pharmacy-oriented stock, packaging and expiry-aware workflows for chemists and drug shops.</p></div><div><span>${icon('gift',23)}</span><h3>Customers, debts &amp; loyalty</h3><p>Customer records, debt tracking and loyalty integrations help you stay connected after the sale.</p></div><div><span>${icon('camera',23)}</span><h3>Staff, shifts &amp; reporting</h3><p>Role-based staff access, shift accountability, analytics and receipt printing with supported hardware.</p></div></div><div class="notice-box pos-live-note"><strong>Live product</strong><p>Detailed POS marketing, plans and demos live on <a class="inline-link" href="https://pos.dkasu.com" target="_blank" rel="noopener noreferrer">pos.dkasu.com</a>. This page introduces the product within the DKASU company.</p></div>`;
- return `<main><section class="subhero"><div class="breadcrumbs"><a href="/">Home</a> / <a href="/#solutions">Solutions</a> / ${esc(s.id)}</div><span class="eyebrow">${esc(s.eyebrow)}</span><h1>${esc(pos?'DKASU POS for Ugandan businesses':s.title)}</h1><p>${esc(pos?'DKASU POS is our flagship business management platform — sales, inventory, customers, staff, reporting and receipt printing in one connected offline-first system.':s.summary)}</p><div class="subhero-actions">${logistics?'<span class="live-tag">In production</span>':''}${pos?`<a class="primary-btn" href="https://pos.dkasu.com" target="_blank" rel="noopener noreferrer">Explore DKASU POS ${icon('arrow',16)}</a>`:safeUrl(s.websiteUrl)?`<a class="primary-btn" href="${safeUrl(s.websiteUrl)}" target="_blank" rel="noopener noreferrer">Visit ${esc(s.id)} website ${icon('arrow',16)}</a>`:'<span class="future-tag">Product website coming soon</span>'}<a class="text-btn" href="/contact?interest=${encodeURIComponent(s.id)}">Ask about this service ${icon('arrowRight',16)}</a><a class="text-btn service-whatsapp" href="${waUrl(s.id)}" target="_blank" rel="noopener noreferrer">WhatsApp us ${icon('arrow',16)}</a></div><div class="subhero-symbol">${icon(s.icon,180)}</div></section><section class="section service-detail"><div class="section-title"><div><span class="eyebrow dark">${pos?'VERIFIED CAPABILITIES':'ABOUT THE SERVICE'}</span><h2>${esc(pos?'What DKASU POS helps you run':s.id)}</h2></div><p>${esc(pos?'Capabilities below reflect the live DKASU POS product. Deep feature marketing stays on the POS website.':s.summary)}</p></div>${computers?`<div class="computer-intro"><h3>Choose how you shop</h3><p>DKASU Computer Arena offers refurbished and new laptops, desktops and accessories. Contact us for current models and availability.</p></div>${computerChoices()}`:pos?posFeatures:`<div class="detail-features"><div><span>${icon(logistics?'truck':'sparkles',23)}</span><h3>${logistics?'Shipping & logistics':'Explore the offering'}</h3><p>${logistics?'Tell us what you need to move, and we can discuss the service.':'Find out how this part of DKASU relates to your technology or business needs.'}</p></div><div><span>${icon('globe',23)}</span><h3>Connect with our team</h3><p>Tell us what you need so we can discuss available options and next steps.</p></div><div><span>${icon('check',23)}</span><h3>Stay connected</h3><p>Individual product websites will be linked here as they become available.</p></div></div>`}</section>${own.length?`<section class="section products-preview"><div class="section-title"><div><span class="eyebrow dark">EXPLORE MORE</span><h2>Products and offerings</h2></div></div><div class="product-grid">${own.map(productCard).join('')}</div></section>`:''}<section class="contact-band"><span class="eyebrow dark">START A CONVERSATION</span><h2>Interested in ${esc(pos?'DKASU POS':s.id)}?</h2><p>${pos?'Open the live product site or tell us about your business and we can follow up.':'Tell us about your project or question and we can follow up.'}</p>${pos?`<a class="primary-btn" href="https://pos.dkasu.com" target="_blank" rel="noopener noreferrer">Explore DKASU POS ${icon('arrow',16)}</a>`:`<a class="primary-btn" href="${waUrl(s.id)}" target="_blank" rel="noopener noreferrer">Chat on WhatsApp ${icon('arrow',16)}</a>`}</section></main>`
+
+const pageSeo = {
+  '/': {
+    title: 'DKASU | Technology, Commerce & Business Solutions',
+    description:
+      'DKASU, operated by WAKA Marketplace Limited, provides computers, POS systems, software development, CCTV, travel consultancy and export logistics.',
+  },
+  '/services': {
+    title: 'DKASU Business Divisions | Technology, Commerce & Services',
+    description:
+      'Explore DKASU business divisions: Computer Arena, POS, Digital, Vision, Consultants and Logistics — technology, commerce and business services from Uganda.',
+  },
+  '/products': {
+    title: 'Products & Catalog | DKASU',
+    description:
+      'Browse DKASU products and offerings across computers, POS software, loyalty tools, CCTV, digital services, travel consultancy and export logistics.',
+  },
+  '/about': {
+    title: 'About DKASU | WAKA Marketplace Limited',
+    description:
+      'Learn about DKASU, a diversified technology, commerce and business services brand operated by WAKA Marketplace Limited in Uganda.',
+  },
+  '/founder': {
+    title: 'Kasule Denis — Founder & CEO of DKASU',
+    description:
+      'Meet Kasule Denis, Ugandan entrepreneur, software developer and founder of DKASU, a diversified technology, commerce and business services brand.',
+  },
+  '/insights': {
+    title: 'DKASU Insights | News & Guidance',
+    description:
+      'Corporate news and educational content from DKASU on technology, commerce and business services.',
+  },
+  '/contact': {
+    title: 'Contact DKASU | Uganda & International Enquiries',
+    description:
+      'Contact DKASU in Kampala, Uganda or via our Italy international contact — WhatsApp, email or enquiry form for corporate and division enquiries.',
+  },
+  '/privacy': {
+    title: 'Privacy Information | DKASU',
+    description:
+      'How the DKASU corporate website handles enquiry data, cookies and public content — pending legal review before final publication.',
+  },
+  '/terms': {
+    title: 'Website Terms | DKASU',
+    description:
+      'Terms of use for the DKASU corporate website operated by WAKA Marketplace Limited — pending legal review before final publication.',
+  },
+  '/services/computer-arena': {
+    title: 'DKASU Computer Arena | Computers & Laptops Uganda',
+    description:
+      'Buy new, refurbished, UK-used and Dubai-used computers and accessories in Kampala through DKASU Computer Arena — computers, laptops and IT equipment for Uganda.',
+  },
+  '/services/pos': {
+    title: 'DKASU POS | Point-of-Sale Software Uganda',
+    description:
+      'DKASU POS — point-of-sale and business management software for retail, restaurants and shops in Uganda, with inventory, reporting and loyalty tools.',
+  },
+  '/services/digital': {
+    title: 'DKASU Digital | Website & Software Development Uganda',
+    description:
+      'DKASU Digital — website design, software and mobile app development, e-commerce and custom business software services in Uganda.',
+  },
+  '/services/vision': {
+    title: 'DKASU Vision | CCTV Installation Uganda',
+    description:
+      'DKASU Vision — CCTV camera installation, security cameras and surveillance systems for homes and businesses in Kampala and Uganda.',
+  },
+  '/services/consultants': {
+    title: 'DKASU Consultants | Visa & Travel Consultancy Uganda',
+    description:
+      'DKASU Consultants — private travel consultancy and visa application assistance in Kampala, Uganda. Not an embassy; visa approval is never guaranteed.',
+  },
+  '/services/logistics': {
+    title: 'DKASU Logistics | Uganda Food & Agricultural Exports',
+    description:
+      'DKASU Logistics — Uganda food, fruit and agricultural export logistics coordination toward UAE and European markets, subject to customs and import rules.',
+  },
+  '/services/loyalty': {
+    title: 'DKASU Loyalty | Customer Engagement Software',
+    description:
+      'DKASU Loyalty — customer engagement and digital loyalty tools that integrate with DKASU POS for Ugandan businesses.',
+  },
+};
+
+let site = fallback;
+let items = [];
+
+const esc = (value) =>
+  String(value ?? '').replace(
+    /[&<>"']/g,
+    (character) =>
+      ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;',
+      })[character],
+  );
+
+const safeUrl = (value) => (/^https:\/\//i.test(value || '') ? esc(value) : '');
+const path = location.pathname.replace(/\/+$/, '') || '/';
+const serviceName = (service) => service.displayName || service.id;
+
+const iconPaths = {
+  monitor:
+    '<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>',
+  panels:
+    '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 9v12M13 13h4M13 17h4"/>',
+  gift:
+    '<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v9h14v-9M12 8v13M12 8c-2.8 0-5-1.1-5-3a2 2 0 0 1 2-2c2 0 3 2.5 3 5Zm0 0c2.8 0 5-1.1 5-3a2 2 0 0 0-2-2c-2 0-3 2.5-3 5Z"/>',
+  camera:
+    '<path d="M14 4h-4l-2 2H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-4l-2-2Z"/><circle cx="12" cy="13" r="3"/>',
+  truck:
+    '<path d="M3 6h11v11H3zM14 10h4l3 3v4h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="18" cy="18" r="2"/>',
+  code: '<path d="m8 9-4 3 4 3M16 9l4 3-4 3M14 5l-4 14"/>',
+  sparkles:
+    '<path d="m12 3 1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7L12 3ZM5 17l.7 1.3L7 19l-1.3.7L5 21l-.7-1.3L3 19l1.3-.7L5 17Z"/>',
+  message:
+    '<path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-4-.9L3 21l1.9-5.5a9 9 0 0 1-.9-4A8.5 8.5 0 0 1 12.5 3 8.5 8.5 0 0 1 21 11.5Z"/><path d="M8 11h8M8 14h5"/>',
+  globe:
+    '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+  arrow: '<path d="M5 19 19 5M8 5h11v11"/>',
+  shield:
+    '<path d="m12 22 7-4V6l-7-4-7 4v12l7 4Z"/><path d="m9 12 2 2 4-4"/>',
+  laptop:
+    '<rect x="4" y="4" width="16" height="12" rx="1"/><path d="M2 20h20l-2-4H4l-2 4Z"/>',
+  package: '<path d="m12 2 9 5-9 5-9-5 9-5ZM3 7v10l9 5 9-5V7M12 12v10"/>',
+  arrowRight: '<path d="M4 12h16m-6-6 6 6-6 6"/>',
+  check: '<path d="m5 12 4 4L19 6"/>',
+  pin:
+    '<path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>',
+  mail: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 7 9-7"/>',
+  phone:
+    '<path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.4 2.8a2 2 0 0 1-.6 1.8L7.1 10a16 16 0 0 0 6.9 6.9l1.7-1.8a2 2 0 0 1 1.8-.6l2.8.4a2 2 0 0 1 1.7 2Z"/>',
+  menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
+};
+
+const icon = (name, size = 25) =>
+  `<svg class="line-icon" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${iconPaths[name] || iconPaths.sparkles}</svg>`;
+
+function applyDocumentSeo() {
+  const meta = pageSeo[path] || pageSeo['/'];
+  document.title = meta.title;
+  const description = document.querySelector('meta[name="description"]');
+  if (description) description.setAttribute('content', meta.description);
 }
-function productsPage(){return `<main><section class="subhero"><div class="breadcrumbs"><a href="/">Home</a> / Products</div><span class="eyebrow">THE DKASU DIRECTORY</span><h1>Explore everything Dkasu offers.</h1><p>Find computers and accessories, business software, CCTV installation and logistics. Open each service website or talk to our team on WhatsApp.</p></section>${spotlight()}<section class="section service-directory"><div class="section-title"><div><span class="eyebrow dark">OUR PRODUCTS & SERVICES</span><h2>One place to find them all.</h2></div><p>Each Dkasu service has its own details, website and a direct route to our team.</p></div><div class="directory-grid">${site.services.map(directoryCard).join('')}</div></section><section class="section computer-overview"><div class="section-title"><div><span class="eyebrow dark">COMPUTER ARENA</span><h2>Find the right starting point.</h2></div><p>Ask our team about current models, specifications and availability.</p></div>${computerChoices()}</section><section class="section"><div class="catalog-toolbar"><div><span class="eyebrow dark">EXPLORE</span><h2>Product catalog</h2></div><div class="catalog-filters"><select id="catalog-filter" aria-label="Filter by service"><option value="all">All services</option>${site.services.map(s=>`<option value="${esc(s.id)}">${esc(s.id)}</option>`).join('')}</select><select id="condition-filter" aria-label="Filter by computer condition"><option value="all">All conditions</option><option>Brand new</option><option>Refurbished</option><option>Used</option></select></div></div><div id="catalog-results">${catalogResults(items)}</div></section></main>`}
-function catalogResults(rows){return rows.length?`<div class="product-grid">${rows.map(productCard).join('')}</div>`:`<div class="catalog-empty"><div>${icon('laptop',58)}</div><h3>Catalog updates are on the way.</h3><p>Ask us about refurbished and new computers and accessories, CCTV installation, business software, or logistics.</p><a class="primary-btn" href="/contact">Make an inquiry ${icon('arrow',16)}</a></div>`}
-function aboutPage(){return `<main><section class="subhero"><div class="breadcrumbs"><a href="/">Home</a> / Company</div><span class="eyebrow">ABOUT DKASU</span><h1>${esc(site.aboutTitle)}</h1><p>${esc(site.aboutText)}</p></section><section class="section about-layout"><div><span class="eyebrow dark">WHO WE ARE</span><h2>Commercial brand and legal company.</h2></div><div><p><strong>DKASU</strong> is the commercial brand. The legal operating company is <strong>Waka Marketplace Limited</strong>.</p><p>Brand established December 2025. We provide POS software and business systems, sell refurbished and new computers and accessories, and offer website development, digital loyalty tools and CCTV services across Uganda and Italy.</p><a class="inline-link" href="/#solutions">Explore our services ${icon('arrow',16)}</a></div></section><section class="section about-layout" id="leadership"><div><span class="eyebrow dark">LEADERSHIP</span><h2>Founder &amp; CEO.</h2></div><div><p><strong>Denis Kasule</strong> is Founder &amp; CEO of DKASU.</p><p>Legal ownership sits with Waka Marketplace Limited. DKASU is the public commercial brand for the group’s technology businesses.</p></div></section><section class="section about-layout" id="businesses"><div><span class="eyebrow dark">OUR BUSINESSES</span><h2>Divisions under DKASU.</h2></div><div class="business-list"><article><h3>DKASU POS</h3><p>Flagship offline-first POS and business management software for retail, restaurants, pharmacies and supermarkets.</p><p><a class="inline-link" href="https://pos.dkasu.com" target="_blank" rel="noopener noreferrer">Explore DKASU POS — pos.dkasu.com ${icon('arrow',16)}</a></p></article><article><h3>DKASU Computers</h3><p>Computers and accessories through DKASU Computer Arena — refurbished and new laptops, desktops and related hardware.</p><p><a class="inline-link" href="https://computer.dkasu.com" target="_blank" rel="noopener noreferrer">computer.dkasu.com ${icon('arrow',16)}</a></p></article><article><h3>DKASU Loyalty</h3><p>Digital loyalty tools for customer engagement, available alongside DKASU POS.</p><p><a class="inline-link" href="/services/loyalty">Loyalty overview ${icon('arrow',16)}</a></p></article><article><h3>DKASU Digital</h3><p>Website design, development and related digital services. Status: planning — no independent public website listed yet.</p></article><article><h3>DKASU Vision</h3><p>CCTV installation services for homes and businesses. No independent website is published yet.</p><p><a class="inline-link" href="/services/vision">Vision overview ${icon('arrow',16)}</a></p></article><article><h3>DKASU Marketplace</h3><p>Marketplace division — availability status to be confirmed publicly; no live website listed here until verified.</p></article></div></section><section class="market-section" id="locations"><div><span class="eyebrow">OUR REACH</span><h2>Uganda and Italy.</h2></div><div class="market-cards"><div><span>01 / UGANDA</span><h3>Kampala</h3><p>${esc(site.contactPostal || 'P.O. Box 209034, Namasuba, Entebbe Road, Kampala, Uganda')}</p></div><div><span>02 / ITALY</span><h3>Rome contact location</h3><p>${esc(site.contactItalyAddress)}</p><p class="muted-note">Contact location — not presented as a separately registered legal branch.</p></div></div></section>${site.sections.map(section).join('')}<section class="contact-band"><span class="eyebrow dark">GET IN TOUCH</span><h2>${esc(site.contactTitle)}</h2><p>${esc(site.contactText)}</p><a class="primary-btn" href="/contact">Contact DKASU ${icon('arrow',16)}</a></section></main>`}
-function contactPage(){const interest=new URLSearchParams(location.search).get('interest')||'',italyTel=String(site.contactItalyPhone||'').replace(/[^+\d]/g,'');return `<main><section class="subhero contact-hero"><div class="breadcrumbs"><a href="/">Home</a> / Contact</div><span class="eyebrow">CONTACT DKASU</span><h1>${esc(site.contactTitle)}</h1><p>Speak with our teams in Uganda and Italy about computers, software, CCTV installation, and logistics. DKASU is operated by Waka Marketplace Limited.</p></section><section class="section contact-layout"><div class="contact-intro"><span class="eyebrow dark">GET IN TOUCH</span><h2>Let’s find the right person to help.</h2><p>Choose the location or channel that suits your request. For product questions and quick conversations, our WhatsApp team is available at the number below.</p><a class="contact-whatsapp" href="${waUrl('DKASU products and services')}" target="_blank" rel="noopener noreferrer"><span>${icon('message',24)}</span><span><strong>Chat with DKASU on WhatsApp</strong><small>${esc(site.contactWhatsApp)}</small></span><span class="contact-arrow">${icon('arrow',18)}</span></a><div class="contact-offices"><section class="contact-office"><div class="office-heading"><span class="office-icon">${icon('pin',23)}</span><div><span class="office-kicker">UGANDA</span><h3>Kampala</h3></div></div><address>${esc(site.contactAddress)}</address><p class="office-postal">${esc(site.contactPostal)}</p><div class="office-links"><a href="mailto:${esc(site.contactEmail)}">${icon('mail',17)} ${esc(site.contactEmail)}</a></div><p class="office-hours">${icon('check',17)} ${esc(site.contactHours)}</p></section><section class="contact-office"><div class="office-heading"><span class="office-icon">${icon('pin',23)}</span><div><span class="office-kicker">ITALY CONTACT LOCATION</span><h3>Rome</h3></div></div><address>${esc(site.contactItalyAddress)}</address><p class="office-postal">Contact location — not presented as a separately registered legal branch.</p><div class="office-links"><a href="tel:${esc(italyTel)}">${icon('phone',17)} ${esc(site.contactItalyPhone)}</a><a href="mailto:${esc(site.contactInternationalEmail)}">${icon('mail',17)} ${esc(site.contactInternationalEmail)}</a></div><p class="office-hours">International enquiries and Italy contact</p></section></div></div><form id="contact-form" class="contact-form"><div class="form-intro"><span class="eyebrow dark">SEND AN ENQUIRY</span><h2>Tell us what you need.</h2><p>Share a few details and the Dkasu team can follow up.</p></div><div class="form-row"><label>Your name<input name="name" required maxlength="120" placeholder="Full name"></label><label>Email address<input name="email" type="email" required maxlength="200" placeholder="you@example.com"></label></div><div class="form-row"><label>Interested in<select name="interest"><option value="">Select an area</option>${site.services.map(s=>`<option value="${esc(s.id)}" ${interest===s.id?'selected':''}>${esc(s.id)}</option>`).join('')}<option>Other</option></select></label><label>Market<select name="market"><option value="">Select a market</option><option>Italy</option><option>Uganda</option><option>Both</option></select></label></div><label>How can we help?<textarea name="message" required minlength="10" maxlength="2000" placeholder="Tell us what you are looking for..."></textarea></label><div class="honeypot"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div><button class="primary-btn" type="submit">Send your enquiry ${icon('arrow',17)}</button><p id="form-status" role="status"></p></form></section></main>`}
-function render(){const service=site.services.find(s=>path===`/services/${s.slug}`);let body=service?servicePage(service):path==='/products'?productsPage():path==='/about'?aboutPage():path==='/contact'?contactPage():home();$('#app').innerHTML=header()+body+footer()+`<a class="floating-whatsapp" href="${waUrl('DKASU services')}" target="_blank" rel="noopener noreferrer" aria-label="Chat with DKASU on WhatsApp">${icon('message',23)}<span>WhatsApp</span></a>`;applyDocumentSeo();$('.menu-toggle')?.addEventListener('click',()=>{const nav=$('.site-nav');const opened=nav.classList.toggle('open');$('.menu-toggle').setAttribute('aria-expanded',String(opened));});$('#catalog-filter')?.addEventListener('change',applyCatalogFilters);$('#condition-filter')?.addEventListener('change',applyCatalogFilters);$('#contact-form')?.addEventListener('submit',submitContact);}
-function applyCatalogFilters(){const service=$('#catalog-filter')?.value||'all',condition=$('#condition-filter')?.value||'all';const rows=items.filter(i=>(service==='all'||i.service===service)&&(condition==='all'||i.condition===condition));$('#catalog-results').innerHTML=catalogResults(rows);}
-async function submitContact(e){e.preventDefault();const form=e.target,button=form.querySelector('button[type=submit]'),status=$('#form-status');button.disabled=true;status.textContent='Sending…';try{const r=await fetch('/api/inquiries',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(form).entries()))});const data=await r.json();if(!r.ok)throw Error(data.error||'Message could not be sent');form.reset();status.textContent='Thanks — your message has been received.';status.className='success';}catch(err){status.textContent=String(err);status.className='error';}button.disabled=false;}
-function $(s){return document.querySelector(s)}
-render();fetch('/api/public').then(r=>r.json()).then(data=>{if(data.site)site={...fallback,...data.site};items=data.items||[];render();}).catch(()=>{});
+
+const waCfg = () => ({
+  contactWhatsApp: site.contactWhatsApp,
+  contactWhatsAppLink: site.contactWhatsAppLink,
+  fallbackPath: '/contact',
+});
+
+const waPageRef = (preferred) => {
+  if (/^https:\/\//i.test(preferred || '')) return preferred;
+  return `${location.origin}${location.pathname}`;
+};
+
+const waGeneric = () =>
+  buildWhatsAppUrl({
+    ...waCfg(),
+    mode: 'generic',
+    division: 'general',
+  });
+
+const waDivision = (division) =>
+  buildWhatsAppUrl({
+    ...waCfg(),
+    mode: 'contextual',
+    division,
+    pageUrl: waPageRef(),
+  });
+
+const waProduct = (item) =>
+  buildWhatsAppUrl({
+    ...waCfg(),
+    mode: 'contextual',
+    division: item.service,
+    productName: item.name,
+    pageUrl: waPageRef(item.websiteUrl),
+  });
+
+function header() {
+  return `<header class="site-header">
+    <a href="/" class="brand-image-link" aria-label="DKASU home">
+      <img class="brand-logo" src="${SITE_LOGO_LIGHT}" alt="DKASU">
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="/services">Divisions</a>
+      <a href="/services/pos">DKASU POS</a>
+      <a href="/services/computer-arena">Computers</a>
+      <a href="/products">Products</a>
+      <a href="/about">About</a>
+      <a href="/founder">Founder</a>
+      <a href="/contact">Contact</a>
+    </nav>
+    <a class="header-cta" href="${waGeneric()}" target="_blank" rel="noopener noreferrer">
+      WhatsApp us ${icon('arrow', 16)}
+    </a>
+    <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+      ${icon('menu', 26)}
+    </button>
+  </header>`;
+}
+
+function footer() {
+  const tel = String(site.contactItalyPhone || '').replace(/[^+\d]/g, '');
+  return `<footer class="site-footer">
+    <div class="footer-top">
+      <div>
+        <a class="brand-image-link" href="/">
+          <img class="brand-logo footer-logo" src="${SITE_LOGO_DARK}" alt="DKASU">
+        </a>
+        <p>${esc(site.footerText)}</p>
+        <a href="${waGeneric()}" target="_blank" rel="noopener noreferrer">WhatsApp ${esc(site.contactWhatsApp)}</a>
+      </div>
+      <div class="footer-links">
+        <div>
+          <strong>Divisions</strong>
+          <a href="/services/computer-arena">Computer Arena</a>
+          <a href="/services/pos">DKASU POS</a>
+          <a href="/services/digital">Digital</a>
+          <a href="/services/vision">Vision</a>
+          <a href="/services/consultants">Consultants</a>
+          <a href="/services/logistics">Logistics</a>
+          <a href="/services/loyalty">Loyalty</a>
+        </div>
+        <div>
+          <strong>Company</strong>
+          <a href="/about">About</a>
+          <a href="/founder">Founder</a>
+          <a href="/insights">Insights</a>
+          <a href="/contact">Contact</a>
+          <a href="/privacy">Privacy</a>
+          <a href="/terms">Terms</a>
+        </div>
+        <div>
+          <strong>Connect</strong>
+          <a href="mailto:${esc(site.contactEmail)}">${esc(site.contactEmail)}</a>
+          <a href="mailto:${esc(site.contactInternationalEmail)}">${esc(site.contactInternationalEmail)}</a>
+          <a href="tel:${esc(tel)}">${esc(site.contactItalyPhone)}</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© ${new Date().getFullYear()} DKASU · WAKA Marketplace Limited</span>
+      <span>Uganda · International contact in Italy</span>
+    </div>
+  </footer>`;
+}
+
+function solutionCard(service, index) {
+  const name = serviceName(service);
+  return `<a class="solution-card c${(index % 6) + 1}" href="/services/${esc(service.slug)}">
+    <div class="card-top">
+      <span class="card-icon">${icon(service.icon, 28)}</span>
+      <span class="card-arrow">${icon('arrow', 19)}</span>
+    </div>
+    <div>
+      <span class="eyebrow">${esc(service.eyebrow)}</span>
+      <h3>${esc(name)}</h3>
+      <p>${esc(service.summary)}</p>
+      <span class="card-link">Explore ${esc(name)} <span>${icon('arrowRight', 16)}</span></span>
+    </div>
+  </a>`;
+}
+
+function websiteIsVerified(service) {
+  return !!(safeUrl(service.websiteUrl) && service.websiteVerified === true);
+}
+
+function directoryCard(service) {
+  const name = serviceName(service);
+  const externalUrl = safeUrl(service.websiteUrl);
+  const verified = websiteIsVerified(service);
+  return `<article class="directory-card">
+    <div class="directory-top">
+      <span class="directory-icon">${icon(service.icon, 28)}</span>
+      <span class="directory-status">${esc(service.status)}</span>
+    </div>
+    <h3>${esc(name)}</h3>
+    <p>${esc(service.summary)}</p>
+    <div class="directory-links">
+      <a href="/services/${esc(service.slug)}">Overview ${icon('arrowRight', 16)}</a>
+      ${
+        verified
+          ? `<a href="${externalUrl}" target="_blank" rel="noopener noreferrer">Visit website ${icon('arrow', 16)}</a>`
+          : `<a href="/contact?interest=${encodeURIComponent(service.id)}">Corporate enquiry ${icon('arrow', 16)}</a>`
+      }
+      <a class="directory-wa" href="${waDivision(service.id)}" target="_blank" rel="noopener noreferrer">
+        WhatsApp ${icon('arrow', 16)}
+      </a>
+    </div>
+  </article>`;
+}
+
+function productCard(item) {
+  const image = safeUrl(item.imageUrl);
+  const website = safeUrl(item.websiteUrl);
+  return `<article class="product-card">
+    ${
+      image
+        ? `<div class="product-image"><img src="${image}" alt="" loading="lazy"></div>`
+        : `<div class="product-abstract">${icon(item.service === 'Dkasu Computer Arena' ? 'laptop' : 'package', 72)}</div>`
+    }
+    <div class="product-body">
+      <span class="eyebrow">${esc(item.category || item.service)}</span>
+      ${item.condition ? `<span class="condition-badge">${esc(item.condition)}</span>` : ''}
+      <h3>${esc(item.name)}</h3>
+      <p>${esc(item.summary)}</p>
+      <div class="product-meta">
+        <span>${esc(item.service)}</span>
+        <span>${esc(item.status)}</span>
+      </div>
+      <div class="product-actions">
+        ${
+          website
+            ? `<a class="inline-link" href="${website}" target="_blank" rel="noopener noreferrer">Product website ${icon('arrow', 16)}</a>`
+            : '<span class="muted-link">Contact DKASU for details</span>'
+        }
+        <a class="whatsapp-text-link" href="${waProduct(item)}" target="_blank" rel="noopener noreferrer">
+          Ask on WhatsApp ${icon('arrow', 16)}
+        </a>
+      </div>
+    </div>
+  </article>`;
+}
+
+function hero() {
+  return `<section class="hero">
+    <div class="hero-copy">
+      <div class="hero-kicker"><span class="signal-dot"></span>${esc(site.heroKicker)}</div>
+      <h1>${esc(site.heroTitle)}</h1>
+      <p>${esc(site.heroText)}</p>
+      <div class="hero-actions">
+        <a class="primary-btn" href="/services">Explore Our Divisions ${icon('arrow', 16)}</a>
+        <a class="text-btn" href="/contact">Contact DKASU ${icon('arrowRight', 16)}</a>
+      </div>
+      <div class="hero-locations">
+        <span>BASED IN</span><strong>Uganda</strong><i></i><strong>International markets</strong>
+      </div>
+    </div>
+    <div class="hero-art">
+      ${
+        safeUrl(site.heroImage)
+          ? `<img class="hero-photo" src="${safeUrl(site.heroImage)}" alt="DKASU technology, commerce and business services">`
+          : `<div class="art-grid"></div>
+            <div class="device-screen">
+              <div class="device-top"><span class="device-dot"></span><span>DKASU / CONNECTED DIVISIONS</span><span>● ● ●</span></div>
+              <div class="device-content">
+                <div class="screen-left">
+                  <div class="screen-kicker">TECHNOLOGY · COMMERCE · SERVICES</div>
+                  <div class="screen-bars"><b></b><b></b><b></b></div>
+                  <div class="screen-chart"><span></span><span></span><span></span><span></span><span></span></div>
+                </div>
+                <div class="screen-right"><div class="screen-orbit"><img src="${SITE_ICON}" alt=""></div></div>
+              </div>
+            </div>
+            <div class="floating-card card-a"><span>${icon('globe', 18)}</span><div><strong>Global opportunities</strong><small>Uganda and international markets</small></div></div>
+            <div class="floating-card card-b"><span>${icon('panels', 18)}</span><div><strong>Connected divisions</strong><small>Technology and business services</small></div></div>`
+      }
+    </div>
+  </section>`;
+}
+
+function featuredSolutions() {
+  const computer = site.services.find((service) => service.slug === 'computer-arena') || fallback.services[0];
+  const pos = site.services.find((service) => service.slug === 'pos') || fallback.services[1];
+  return `<section class="spotlight-section" id="featured">
+    <div class="spotlight-heading">
+      <span class="eyebrow dark">FEATURED SOLUTIONS</span>
+      <h2>Computer equipment and business software.</h2>
+      <p>Two established DKASU offerings provide practical technology for individuals, shops and growing organizations.</p>
+    </div>
+    <div class="spotlight-grid">
+      <article class="spotlight-card spotlight-computer">
+        <div class="spotlight-copy">
+          <span class="spotlight-number">01 / COMPUTERS & ACCESSORIES</span>
+          <h3>DKASU<br>Computer Arena</h3>
+          <p>${esc(computer.summary)}</p>
+          <div class="spotlight-tags"><span>Brand-new</span><span>UK-used</span><span>Dubai-used</span><span>Refurbished</span></div>
+          <div class="spotlight-actions">
+            <a class="spotlight-button" href="/services/computer-arena">Explore computers ${icon('arrow', 18)}</a>
+            <a class="spotlight-secondary" href="${safeUrl(computer.websiteUrl)}" target="_blank" rel="noopener noreferrer">computer.dkasu.com</a>
+          </div>
+        </div>
+        <div class="spotlight-visual computer-visual" aria-hidden="true">
+          <div class="laptop-screen">
+            <div class="laptop-glow"></div><div class="screen-mark">DKASU<span>COMPUTER ARENA</span></div>
+            <div class="screen-rule"></div><div class="screen-caption">Equipment for work and business.</div>
+          </div>
+          <div class="laptop-base"></div><div class="visual-chip chip-one">New &amp; refurbished</div>
+        </div>
+      </article>
+      <article class="spotlight-card spotlight-pos">
+        <div class="spotlight-copy">
+          <span class="spotlight-number">02 / POINT OF SALE & BUSINESS SOFTWARE</span>
+          <h3>DKASU POS</h3>
+          <p>${esc(pos.summary)}</p>
+          <div class="spotlight-tags"><span>Sales</span><span>Inventory</span><span>Reporting</span><span>Setup &amp; training</span></div>
+          <div class="spotlight-actions">
+            <a class="spotlight-button" href="/services/pos">Explore DKASU POS ${icon('arrow', 18)}</a>
+            <a class="spotlight-secondary" href="${safeUrl(pos.websiteUrl)}" target="_blank" rel="noopener noreferrer">pos.dkasu.com</a>
+          </div>
+        </div>
+        <div class="spotlight-visual pos-visual" aria-hidden="true">
+          <div class="pos-screen">
+            <div class="pos-screen-top"><b>DKASU<span>POS</span></b><i></i><i></i><i></i></div>
+            <div class="pos-screen-body">
+              <div class="pos-side"><span></span><span></span><span></span><span></span></div>
+              <div class="pos-content"><small>Business overview</small><div class="pos-stats"><span></span><span></span><span></span></div><div class="pos-graph"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="pos-lines"><span></span><span></span><span></span></div></div>
+            </div>
+          </div>
+          <div class="visual-chip pos-chip">Loyalty in the POS portfolio</div>
+        </div>
+      </article>
+    </div>
+  </section>`;
+}
+
+function homePage() {
+  const primary = site.services.filter(
+    (service) => service.id !== 'DkasuLoyalty' && service.slug !== 'loyalty' && service.kind !== 'product',
+  );
+  const loyalty = site.services.find((service) => service.slug === 'loyalty') || fallback.services[6];
+  return `<main id="main-content">
+    ${hero()}
+    <section class="section about-layout">
+      <div><span class="eyebrow dark">ABOUT DKASU</span><h2>${esc(site.aboutTitle)}</h2></div>
+      <div><p>${esc(site.aboutText)}</p><a class="inline-link" href="/about">Learn about the company ${icon('arrow', 16)}</a></div>
+    </section>
+    <section class="section solutions" id="divisions">
+      <div class="section-title">
+        <div><span class="eyebrow dark">BUSINESS DIVISIONS</span><h2>Six focused divisions.<br>One connected brand.</h2></div>
+        <p>DKASU brings technology, commerce and specialized services together through operational divisions under WAKA Marketplace Limited.</p>
+      </div>
+      <div class="solution-grid">${primary.map(solutionCard).join('')}</div>
+    </section>
+    ${featuredSolutions()}
+    <section class="section service-detail">
+      <div class="section-title">
+        <div><span class="eyebrow dark">CAPABILITIES</span><h2>Practical support across technology and commerce.</h2></div>
+        <p>Explore the division page for scope, availability, requirements and the right enquiry route.</p>
+      </div>
+      <div class="detail-features">
+        <div><span>${icon('monitor', 24)}</span><h3>Technology</h3><p>Computer equipment, POS systems, custom software and digital services.</p></div>
+        <div><span>${icon('shield', 24)}</span><h3>Security solutions</h3><p>CCTV installation, surveillance equipment and technical support where offered.</p></div>
+        <div><span>${icon('globe', 24)}</span><h3>International services</h3><p>Private travel consultancy and export logistics, each subject to applicable requirements.</p></div>
+      </div>
+    </section>
+    <div class="product-connect">
+      <div>
+        <span class="eyebrow dark">POS PORTFOLIO PRODUCT</span>
+        <h2>${esc(serviceName(loyalty))}</h2>
+        <p>${esc(loyalty.summary)}</p>
+      </div>
+      <div><a class="primary-btn" href="/services/loyalty">Explore DKASU Loyalty ${icon('arrow', 16)}</a><a class="text-btn" href="/products">View products ${icon('arrowRight', 16)}</a></div>
+    </div>
+    <section class="story-band">
+      <div>
+        <span class="eyebrow">INTERNATIONAL OUTLOOK</span>
+        <h2>Built in Uganda. Connected to global markets.</h2>
+        <p>DKASU is based in Uganda and serves international opportunities through its divisions. The Rome address is an international contact location only, not a separately incorporated company or registered branch.</p>
+        <a class="light-btn" href="/about#locations">Our locations ${icon('arrow', 16)}</a>
+      </div>
+      <div class="story-map"><span>UGANDA</span><div class="map-line"><i></i><i></i></div><span>GLOBAL MARKETS</span><small>Technology, commerce and practical business services</small></div>
+    </section>
+    <section class="section about-layout">
+      <div><span class="eyebrow dark">FOUNDER</span><h2>${esc(site.founderName)}</h2></div>
+      <div><p><strong>${esc(site.founderTitle)}</strong></p><p>${esc(site.founderBio)}</p><a class="inline-link" href="/founder">Meet the founder ${icon('arrow', 16)}</a></div>
+    </section>
+    <section class="contact-band">
+      <span class="eyebrow dark">LET’S CONNECT</span>
+      <h2>${esc(site.contactTitle)}</h2><p>${esc(site.contactText)}</p>
+      <a class="primary-btn" href="/contact">Contact DKASU ${icon('arrow', 16)}</a>
+    </section>
+  </main>`;
+}
+
+function servicesPage() {
+  const primary = site.services.filter(
+    (service) => service.id !== 'DkasuLoyalty' && service.slug !== 'loyalty' && service.kind !== 'product',
+  );
+  const products = site.services.filter(
+    (service) => service.id === 'DkasuLoyalty' || service.slug === 'loyalty' || service.kind === 'product',
+  );
+  return `<main id="main-content">
+    <section class="subhero">
+      <div class="breadcrumbs"><a href="/">Home</a> / Divisions</div>
+      <span class="eyebrow">BUSINESS DIVISIONS</span>
+      <h1>DKASU business divisions</h1>
+      <p>Six primary divisions cover technology, commerce and specialized business services. DKASU Loyalty is an existing product within the DKASU POS portfolio.</p>
+    </section>
+    <section class="section service-directory">
+      <div class="section-title"><div><span class="eyebrow dark">PRIMARY DIVISIONS</span><h2>Explore all six divisions.</h2></div><p>Each division page explains its scope, offerings and relevant limitations.</p></div>
+      <div class="directory-grid">${primary.map(directoryCard).join('')}</div>
+    </section>
+    <section class="section products-preview">
+      <div class="section-title"><div><span class="eyebrow dark">PORTFOLIO PRODUCT</span><h2>Customer loyalty within DKASU POS.</h2></div></div>
+      <div class="directory-grid">${products.map(directoryCard).join('')}</div>
+    </section>
+    <section class="contact-band"><h2>Not sure where to start?</h2><p>Tell us what you need and we can direct your enquiry.</p><a class="primary-btn" href="/contact">Contact DKASU ${icon('arrow', 16)}</a></section>
+  </main>`;
+}
+
+function offeringsGrid(service) {
+  return `<div class="detail-features">${(service.offerings || [])
+    .map(
+      (offering) =>
+        `<div><span>${icon('check', 23)}</span><h3>${esc(offering)}</h3><p>Contact DKASU to discuss requirements, availability and next steps.</p></div>`,
+    )
+    .join('')}</div>`;
+}
+
+function disclaimerBlock(service) {
+  if (!service.disclaimers?.length) return '';
+  return `<div class="notice-box">
+    <strong>Important service information</strong>
+    <ul>${service.disclaimers.map((notice) => `<li>${esc(notice)}</li>`).join('')}</ul>
+  </div>`;
+}
+
+function contextualEnquiryForm(service) {
+  const name = serviceName(service);
+  const slug = service.slug;
+  if (slug === 'logistics') {
+    return `<section class="section contact-layout">
+      <div class="contact-intro">
+        <span class="eyebrow dark">EXPORT ENQUIRY</span>
+        <h2>Tell us about your shipment interest.</h2>
+        <p>Shipments remain subject to customs, phytosanitary, food safety and destination-country import requirements. Do not treat this form as a booking confirmation.</p>
+      </div>
+      <form id="contact-form" class="contact-form">
+        <input type="hidden" name="interest" value="${esc(service.id)}">
+        <div class="form-row"><label>Your name<input name="name" required maxlength="120"></label><label>Email<input name="email" type="email" required maxlength="200"></label></div>
+        <div class="form-row"><label>Telephone or WhatsApp<input name="phone" maxlength="40"></label><label>Business or buyer name<input name="organization" maxlength="120"></label></div>
+        <div class="form-row"><label>Product category<input name="productCategory" maxlength="120" placeholder="e.g. fruit, dried food"></label><label>Estimated quantity<input name="quantity" maxlength="80" placeholder="Approximate volume"></label></div>
+        <div class="form-row"><label>Destination country<input name="destination" maxlength="80"></label><label>Subject<input name="subject" maxlength="160" value="Export logistics enquiry"></label></div>
+        <label>Shipment requirements<textarea name="message" required minlength="10" maxlength="2000" placeholder="Describe product type, timing windows, packaging needs and any known import constraints."></textarea></label>
+        <label class="privacy-ack"><input type="checkbox" name="privacyAck" value="true" required> I understand this is an enquiry only and personal data will be handled as described in the privacy information.</label>
+        <div class="honeypot"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+        <button class="primary-btn" type="submit">Send export enquiry ${icon('arrow', 17)}</button>
+        <p id="form-status" role="status"></p>
+      </form>
+    </section>`;
+  }
+  if (slug === 'consultants') {
+    return `<section class="section contact-layout">
+      <div class="contact-intro">
+        <span class="eyebrow dark">CONSULTATION ENQUIRY</span>
+        <h2>Request travel consultancy guidance.</h2>
+        <p>DKASU Consultants is a private consultancy — not an embassy and not a guarantee of visa approval. Do not upload passport scans, bank statements or sensitive application documents through this form.</p>
+      </div>
+      <form id="contact-form" class="contact-form">
+        <input type="hidden" name="interest" value="${esc(service.id)}">
+        <div class="form-row"><label>Your name<input name="name" required maxlength="120"></label><label>Email<input name="email" type="email" required maxlength="200"></label></div>
+        <div class="form-row"><label>Telephone or WhatsApp<input name="phone" maxlength="40"></label><label>Intended destination<input name="destination" maxlength="80" placeholder="Country or region"></label></div>
+        <div class="form-row"><label>Visa type of interest<select name="subject"><option value="Tourist visa assistance">Tourist visa assistance</option><option value="Business visa assistance">Business visa assistance</option><option value="Visitor visa assistance">Visitor visa assistance</option><option value="General travel consultancy">General travel consultancy</option></select></label><label>Organization (optional)<input name="organization" maxlength="120"></label></div>
+        <label>How can we help?<textarea name="message" required minlength="10" maxlength="2000" placeholder="Share high-level travel goals and questions. Do not attach or paste passport numbers, bank statements or other sensitive documents."></textarea></label>
+        <label class="privacy-ack"><input type="checkbox" name="privacyAck" value="true" required> I understand this is a private consultancy enquiry and not an immigration authority process.</label>
+        <div class="honeypot"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+        <button class="primary-btn" type="submit">Request consultation ${icon('arrow', 17)}</button>
+        <p id="form-status" role="status"></p>
+      </form>
+    </section>`;
+  }
+  if (slug === 'digital') {
+    return `<section class="section contact-layout">
+      <div class="contact-intro">
+        <span class="eyebrow dark">PROJECT ENQUIRY</span>
+        <h2>Discuss a digital project with DKASU Digital.</h2>
+        <p>Share your goals for website, software or application work. Completed project portfolios are published only when approved — this form does not invent case studies.</p>
+      </div>
+      <form id="contact-form" class="contact-form">
+        <input type="hidden" name="interest" value="${esc(service.id)}">
+        <div class="form-row"><label>Your name<input name="name" required maxlength="120"></label><label>Email<input name="email" type="email" required maxlength="200"></label></div>
+        <div class="form-row"><label>Telephone or WhatsApp<input name="phone" maxlength="40"></label><label>Organization<input name="organization" maxlength="120"></label></div>
+        <label>Project type<select name="subject"><option value="Website design or development">Website design or development</option><option value="Web application">Web application</option><option value="Mobile application">Mobile application</option><option value="Custom software">Custom software</option><option value="E-commerce website">E-commerce website</option><option value="Other digital project">Other digital project</option></select></label>
+        <label>Project summary<textarea name="message" required minlength="10" maxlength="2000" placeholder="Describe goals, timelines and any existing systems."></textarea></label>
+        <label class="privacy-ack"><input type="checkbox" name="privacyAck" value="true" required> I understand this enquiry will be handled as described in the privacy information.</label>
+        <div class="honeypot"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+        <button class="primary-btn" type="submit">Send project enquiry ${icon('arrow', 17)}</button>
+        <p id="form-status" role="status"></p>
+      </form>
+    </section>`;
+  }
+  return `<section class="contact-band">
+    <span class="eyebrow dark">START A CONVERSATION</span>
+    <h2>Interested in ${esc(name)}?</h2>
+    <p>Send a general enquiry without uploading passports, bank statements or other sensitive documents.</p>
+    <a class="primary-btn" href="/contact?interest=${encodeURIComponent(service.id)}">Send an enquiry ${icon('arrow', 16)}</a>
+  </section>`;
+}
+
+function servicePage(service) {
+  const name = serviceName(service);
+  const ownItems = items.filter((item) => item.service === service.id || item.service === name);
+  const website = safeUrl(service.websiteUrl);
+  const verified = websiteIsVerified(service);
+  return `<main id="main-content">
+    <section class="subhero">
+      <div class="breadcrumbs"><a href="/">Home</a> / <a href="/services">Divisions</a> / ${esc(name)}</div>
+      <span class="eyebrow">${esc(service.eyebrow)}</span>
+      <h1>${esc(name)}</h1>
+      <p>${esc(service.fullDescription || service.summary)}</p>
+      <div class="subhero-actions">
+        ${
+          verified
+            ? `<a class="primary-btn" href="${website}" target="_blank" rel="noopener noreferrer">Visit ${esc(name)} website ${icon('arrow', 16)}</a>`
+            : `<a class="primary-btn" href="/contact?interest=${encodeURIComponent(service.id)}">Enquire about ${esc(name)} ${icon('arrow', 16)}</a>`
+        }
+        <a class="text-btn service-whatsapp" href="${waDivision(service.id)}" target="_blank" rel="noopener noreferrer">WhatsApp DKASU ${icon('arrow', 16)}</a>
+      </div>
+      ${
+        website && !verified
+          ? `<p class="muted-note">Dedicated website URL reserved: ${esc(website)}. Use the corporate enquiry or WhatsApp options above while that property is being verified.</p>`
+          : ''
+      }
+      <div class="subhero-symbol">${icon(service.icon, 180)}</div>
+    </section>
+    <section class="section service-detail">
+      <div class="section-title">
+        <div><span class="eyebrow dark">OFFERINGS</span><h2>What ${esc(name)} covers</h2></div>
+        <p>${esc(service.summary)}</p>
+      </div>
+      ${offeringsGrid(service)}
+      ${disclaimerBlock(service)}
+    </section>
+    ${
+      service.slug === 'pos'
+        ? `<div class="product-connect"><div><span class="eyebrow dark">PART OF THE POS PORTFOLIO</span><h2>DKASU Loyalty</h2><p>Digital loyalty programmes, customer engagement tools and integration with DKASU POS.</p></div><div><a class="primary-btn" href="/services/loyalty">Explore Loyalty ${icon('arrow', 16)}</a></div></div>`
+        : ''
+    }
+    ${
+      ownItems.length
+        ? `<section class="section products-preview"><div class="section-title"><div><span class="eyebrow dark">CATALOG</span><h2>Products and offerings</h2></div></div><div class="product-grid">${ownItems.map(productCard).join('')}</div></section>`
+        : ''
+    }
+    ${contextualEnquiryForm(service)}
+  </main>`;
+}
+
+function catalogResults(rows) {
+  return rows.length
+    ? `<div class="product-grid">${rows.map(productCard).join('')}</div>`
+    : `<div class="catalog-empty">
+        <div>${icon('package', 58)}</div>
+        <h3>No matching catalog entries are published.</h3>
+        <p>Product availability changes. Contact DKASU for current information about a division or product.</p>
+        <a class="primary-btn" href="/contact">Make an enquiry ${icon('arrow', 16)}</a>
+      </div>`;
+}
+
+function productsPage() {
+  return `<main id="main-content">
+    <section class="subhero">
+      <div class="breadcrumbs"><a href="/">Home</a> / Products</div>
+      <span class="eyebrow">PRODUCTS & CATALOG</span>
+      <h1>Explore DKASU products and services</h1>
+      <p>Browse division offerings and published catalog items. Product condition and availability should always be confirmed with the team.</p>
+    </section>
+    <section class="section service-directory">
+      <div class="section-title"><div><span class="eyebrow dark">DIRECTORY</span><h2>Every division and product area.</h2></div><p>DKASU Loyalty is listed as a product within the POS portfolio, not as a seventh primary division.</p></div>
+      <div class="directory-grid">${site.services.map(directoryCard).join('')}</div>
+    </section>
+    <section class="section">
+      <div class="catalog-toolbar">
+        <div><span class="eyebrow dark">PUBLISHED ITEMS</span><h2>Product catalog</h2></div>
+        <div class="catalog-filters">
+          <select id="catalog-filter" aria-label="Filter catalog by division">
+            <option value="all">All divisions</option>
+            ${site.services.map((service) => `<option value="${esc(service.id)}">${esc(serviceName(service))}</option>`).join('')}
+          </select>
+          <select id="condition-filter" aria-label="Filter catalog by condition">
+            <option value="all">All conditions</option>
+            <option>Brand new</option><option>Refurbished</option><option>Used</option>
+            <option>UK used</option><option>Dubai used</option>
+          </select>
+        </div>
+      </div>
+      <div id="catalog-results">${catalogResults(items)}</div>
+    </section>
+  </main>`;
+}
+
+function aboutPage() {
+  const primary = site.services.filter(
+    (service) => service.id !== 'DkasuLoyalty' && service.slug !== 'loyalty' && service.kind !== 'product',
+  );
+  return `<main id="main-content">
+    <section class="subhero">
+      <div class="breadcrumbs"><a href="/">Home</a> / About</div>
+      <span class="eyebrow">ABOUT DKASU</span><h1>${esc(site.aboutTitle)}</h1><p>${esc(site.aboutText)}</p>
+    </section>
+    <section class="section about-layout">
+      <div><span class="eyebrow dark">COMPANY</span><h2>A diversified brand operated from Uganda.</h2></div>
+      <div><p><strong>DKASU</strong> is the public brand. Its legal operating company is <strong>WAKA Marketplace Limited</strong>.</p><p>${esc(site.slogan)}</p><p>The divisions are focused business areas under the DKASU brand; they are not described as separately incorporated subsidiaries unless that status is legally verified.</p></div>
+    </section>
+    <section class="section solutions">
+      <div class="section-title"><div><span class="eyebrow dark">DIVISIONS</span><h2>Six primary areas of work.</h2></div><p>Technology, commerce and specialized services under one connected brand.</p></div>
+      <div class="solution-grid">${primary.map(solutionCard).join('')}</div>
+    </section>
+    <section class="market-section" id="locations">
+      <div><span class="eyebrow">LOCATIONS</span><h2>Uganda and international contact.</h2></div>
+      <div class="market-cards">
+        <div><span>01 / UGANDA</span><h3>Kampala</h3><p>${esc(site.contactAddress)}</p><p>${esc(site.contactPostal)}</p></div>
+        <div><span>02 / ITALY</span><h3>Rome — international contact</h3><p>${esc(site.contactItalyAddress)}</p><p class="muted-note">International contact location only — not a separately incorporated company or legally registered branch.</p></div>
+      </div>
+    </section>
+    <section class="contact-band"><h2>Meet the leadership behind DKASU.</h2><p>Learn about the founder’s technology and business vision.</p><a class="primary-btn" href="/founder">Meet Kasule Denis ${icon('arrow', 16)}</a></section>
+  </main>`;
+}
+
+function founderPage() {
+  const primary = site.services.filter(
+    (service) => service.id !== 'DkasuLoyalty' && service.slug !== 'loyalty' && service.kind !== 'product',
+  );
+  return `<main id="main-content">
+    <section class="subhero">
+      <div class="breadcrumbs"><a href="/">Home</a> / Founder</div>
+      <span class="eyebrow">FOUNDER & CEO</span>
+      <h1>${esc(site.founderName)}</h1>
+      <p>${esc(site.founderTitle)}</p>
+      <p>Also known as ${esc(site.founderAlternateName)}.</p>
+    </section>
+    <section class="section about-layout">
+      <div><span class="eyebrow dark">BIOGRAPHY</span><h2>Leadership at DKASU.</h2></div>
+      <div><p>${esc(site.founderBio)}</p><p>His work connects practical technology development with the growth of specialized commercial services from Uganda into international markets.</p></div>
+    </section>
+    <section class="story-band">
+      <div><span class="eyebrow">VISION</span><h2>A globally connected African enterprise.</h2><p>The founder’s stated vision is to build an enterprise that combines technology, innovation and international commercial opportunities.</p></div>
+      <div class="story-map"><span>TECHNOLOGY</span><div class="map-line"><i></i><i></i></div><span>OPPORTUNITY</span><small>${esc(site.slogan)}</small></div>
+    </section>
+    <section class="section solutions">
+      <div class="section-title"><div><span class="eyebrow dark">BUSINESS LEADERSHIP</span><h2>Divisions developed under DKASU.</h2></div><p>Kasule Denis leads the expansion of these six primary business divisions.</p></div>
+      <div class="solution-grid">${primary.map(solutionCard).join('')}</div>
+    </section>
+    ${
+      Array.isArray(site.founderSameAs) && site.founderSameAs.length
+        ? `<section class="section about-layout"><div><span class="eyebrow dark">PROFILES</span><h2>Verified professional profiles.</h2></div><div><ul class="offering-list">${site.founderSameAs
+            .filter((url) => /^https:\/\//i.test(url || ''))
+            .map((url) => `<li><a class="inline-link" href="${safeUrl(url)}" target="_blank" rel="noopener noreferrer">${esc(url)}</a></li>`)
+            .join('')}</ul></div></section>`
+        : ''
+    }
+    <section class="contact-band"><h2>Connect with DKASU.</h2><p>Corporate and division enquiries are handled through the company contact channels.</p><a class="primary-btn" href="/contact">Contact DKASU ${icon('arrow', 16)}</a> <a class="text-btn" href="mailto:${esc(site.contactEmail)}">${esc(site.contactEmail)}</a></section>
+  </main>`;
+}
+
+function insightsPage() {
+  return `<main id="main-content">
+    <section class="subhero">
+      <div class="breadcrumbs"><a href="/">Home</a> / Insights</div>
+      <span class="eyebrow">INSIGHTS</span><h1>DKASU Insights</h1>
+      <p>Corporate news and educational content will be published here when it has been approved. No articles are presented as published before owner approval.</p>
+    </section>
+    <section class="section custom-section"><span class="eyebrow dark">PUBLICATION STATUS</span><h2>Approved content will appear here.</h2><p>Future updates may cover technology, commerce and business services across the DKASU divisions.</p></section>
+  </main>`;
+}
+
+function contactPage() {
+  const interest = new URLSearchParams(location.search).get('interest') || '';
+  const italyTel = String(site.contactItalyPhone || '').replace(/[^+\d]/g, '');
+  const contactWa = interest ? waDivision(interest) : waGeneric();
+  return `<main id="main-content">
+    <section class="subhero contact-hero">
+      <div class="breadcrumbs"><a href="/">Home</a> / Contact</div>
+      <span class="eyebrow">CONTACT DKASU</span><h1>${esc(site.contactTitle)}</h1><p>${esc(site.contactText)}</p>
+    </section>
+    <section class="section contact-layout">
+      <div class="contact-intro">
+        <span class="eyebrow dark">CORPORATE CONTACTS</span><h2>Uganda and international enquiries.</h2>
+        <p>Use the general form for corporate and division enquiries. Product-specific support contacts may differ on specialized websites.</p>
+        <a class="contact-whatsapp" href="${contactWa}" target="_blank" rel="noopener noreferrer">
+          <span>${icon('message', 24)}</span><span><strong>Chat with DKASU on WhatsApp</strong><small>${esc(site.contactWhatsApp)}</small></span><span class="contact-arrow">${icon('arrow', 18)}</span>
+        </a>
+        <div class="contact-offices">
+          <section class="contact-office">
+            <div class="office-heading"><span class="office-icon">${icon('pin', 23)}</span><div><span class="office-kicker">UGANDA</span><h3>Kampala</h3></div></div>
+            <address>${esc(site.contactAddress)}</address><p class="office-postal">${esc(site.contactPostal)}</p>
+            <div class="office-links"><a href="mailto:${esc(site.contactEmail)}">${icon('mail', 17)} ${esc(site.contactEmail)}</a></div>
+          </section>
+          <section class="contact-office">
+            <div class="office-heading"><span class="office-icon">${icon('pin', 23)}</span><div><span class="office-kicker">ITALY INTERNATIONAL CONTACT</span><h3>Rome</h3></div></div>
+            <address>${esc(site.contactItalyAddress)}</address><p class="office-postal">Contact location only — not a separately registered legal branch.</p>
+            <div class="office-links"><a href="tel:${esc(italyTel)}">${icon('phone', 17)} ${esc(site.contactItalyPhone)}</a><a href="mailto:${esc(site.contactInternationalEmail)}">${icon('mail', 17)} ${esc(site.contactInternationalEmail)}</a></div>
+          </section>
+        </div>
+      </div>
+      <form id="contact-form" class="contact-form">
+        <div class="form-intro"><span class="eyebrow dark">SEND AN ENQUIRY</span><h2>Tell us what you need.</h2><p>Do not send passport scans, bank statements or sensitive visa documents through this form.</p></div>
+        <div class="form-row">
+          <label>Your name<input name="name" required maxlength="120" autocomplete="name"></label>
+          <label>Email address<input name="email" type="email" required maxlength="200" autocomplete="email"></label>
+        </div>
+        <div class="form-row">
+          <label>Telephone or WhatsApp<input name="phone" type="tel" maxlength="40" autocomplete="tel"></label>
+          <label>Business or organization<input name="organization" maxlength="120" autocomplete="organization"></label>
+        </div>
+        <label>Division or product
+          <select name="interest">
+            <option value="">General corporate enquiry</option>
+            ${site.services.map((service) => `<option value="${esc(service.id)}" ${interest === service.id ? 'selected' : ''}>${esc(serviceName(service))}</option>`).join('')}
+          </select>
+        </label>
+        <label>Subject<input name="subject" maxlength="160"></label>
+        <label>Message<textarea name="message" required minlength="10" maxlength="2000"></textarea></label>
+        <label class="privacy-ack"><input type="checkbox" name="privacyAck" required> I understand that my details will be handled as described in the <a href="/privacy">privacy information</a>.</label>
+        <div class="honeypot"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+        <button class="primary-btn" type="submit">Send enquiry ${icon('arrow', 17)}</button>
+        <p id="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>`;
+}
+
+function privacyPage() {
+  return `<main id="main-content">
+    <section class="subhero">
+      <div class="breadcrumbs"><a href="/">Home</a> / Privacy</div>
+      <span class="eyebrow">PRIVACY DRAFT</span>
+      <h1>Privacy information</h1>
+      <p class="notice-box"><strong>Draft — legal review required</strong> — this is not a finalized privacy policy. It summarizes current website functionality and must be reviewed by counsel before final publication or indexing.</p>
+    </section>
+    <section class="section legal-copy">
+      <p>The DKASU corporate website is operated by WAKA Marketplace Limited.</p>
+      <p>When you submit an enquiry, the website processes the details you provide, including your name, email, telephone, organization, selected division, subject and message, so DKASU can respond. Enquiry data is stored through the configured backend services used by this website.</p>
+      <p>The general enquiry form does not request passport scans, bank statements or other sensitive visa application documents.</p>
+      <p>WhatsApp conversations opened from this site take place on WhatsApp and are also subject to WhatsApp’s terms and privacy practices.</p>
+      <p>Public visitors should not attempt to access private administration routes. Contact <a class="inline-link" href="mailto:${esc(site.contactEmail)}">${esc(site.contactEmail)}</a> with privacy questions.</p>
+    </section>
+  </main>`;
+}
+
+function termsPage() {
+  return `<main id="main-content">
+    <section class="subhero">
+      <div class="breadcrumbs"><a href="/">Home</a> / Terms</div>
+      <span class="eyebrow">TERMS DRAFT</span>
+      <h1>Website terms</h1>
+      <p class="notice-box"><strong>Draft — legal review required</strong> — these are not finalized website terms. They describe the public corporate site and must be reviewed by counsel before final publication or indexing.</p>
+    </section>
+    <section class="section legal-copy">
+      <p>Use this website lawfully and do not misuse enquiry forms, automated access or administration surfaces.</p>
+      <p>Website content describes DKASU divisions and offerings at a high level. Product availability, shipment outcomes, visa decisions and third-party services are not guaranteed by general website content.</p>
+      <p>Specialized product websites, including DKASU POS and DKASU Computer Arena, may publish additional product-specific terms.</p>
+      <p>DKASU Consultants is a private consultancy, not an embassy, consulate or immigration authority, and does not guarantee visa approval.</p>
+      <p>DKASU Logistics coordinates export enquiries subject to customs, phytosanitary, food safety and destination-country requirements.</p>
+      <p>The operating company is WAKA Marketplace Limited. Contact <a class="inline-link" href="mailto:${esc(site.contactEmail)}">${esc(site.contactEmail)}</a>.</p>
+    </section>
+  </main>`;
+}
+
+function notFoundPage() {
+  return `<main id="main-content"><section class="subhero"><div class="breadcrumbs"><a href="/">Home</a> / Not found</div><h1>Page not found</h1><p>The requested DKASU page is not available.</p><div class="subhero-actions"><a class="primary-btn" href="/">Return home ${icon('arrow', 16)}</a></div></section></main>`;
+}
+
+function render() {
+  const service = site.services.find((entry) => path === `/services/${entry.slug}`);
+  const pages = {
+    '/': homePage,
+    '/services': servicesPage,
+    '/products': productsPage,
+    '/about': aboutPage,
+    '/founder': founderPage,
+    '/insights': insightsPage,
+    '/contact': contactPage,
+    '/privacy': privacyPage,
+    '/terms': termsPage,
+  };
+  const body = service ? servicePage(service) : pages[path] ? pages[path]() : notFoundPage();
+  document.querySelector('#app').innerHTML =
+    header() +
+    body +
+    footer() +
+    `<a class="floating-whatsapp" href="${waGeneric()}" target="_blank" rel="noopener noreferrer" aria-label="Chat with DKASU on WhatsApp">${icon('message', 23)}<span>WhatsApp</span></a>`;
+  applyDocumentSeo();
+  bindInteractions();
+}
+
+function bindInteractions() {
+  document.querySelector('.menu-toggle')?.addEventListener('click', () => {
+    const navigation = document.querySelector('.site-nav');
+    const toggle = document.querySelector('.menu-toggle');
+    const opened = navigation.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', String(opened));
+    toggle.setAttribute('aria-label', opened ? 'Close menu' : 'Open menu');
+  });
+  document.querySelector('#catalog-filter')?.addEventListener('change', applyCatalogFilters);
+  document.querySelector('#condition-filter')?.addEventListener('change', applyCatalogFilters);
+  document.querySelector('#contact-form')?.addEventListener('submit', submitContact);
+}
+
+function applyCatalogFilters() {
+  const service = document.querySelector('#catalog-filter')?.value || 'all';
+  const condition = document.querySelector('#condition-filter')?.value || 'all';
+  const rows = items.filter(
+    (item) =>
+      (service === 'all' || item.service === service) &&
+      (condition === 'all' || item.condition === condition),
+  );
+  document.querySelector('#catalog-results').innerHTML = catalogResults(rows);
+}
+
+async function submitContact(event) {
+  event.preventDefault();
+  const form = event.target;
+  const button = form.querySelector('button[type="submit"]');
+  const status = form.querySelector('#form-status');
+  const formData = new FormData(form);
+  const payload = Object.fromEntries(formData.entries());
+  payload.privacyAck = formData.has('privacyAck');
+  button.disabled = true;
+  status.className = '';
+  status.textContent = 'Sending…';
+  try {
+    const response = await fetch('/api/inquiries', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok || data.ok !== true) {
+      throw new Error(data.error || 'Your enquiry could not be sent.');
+    }
+    form.reset();
+    status.textContent = 'Thanks — your enquiry has been received.';
+    status.className = 'success';
+  } catch (error) {
+    status.textContent = error instanceof Error ? error.message : 'Your enquiry could not be sent.';
+    status.className = 'error';
+  } finally {
+    button.disabled = false;
+  }
+}
+
+function mergeSiteData(remoteSite) {
+  const remote = remoteSite && typeof remoteSite === 'object' ? remoteSite : {};
+  const remoteServices = Array.isArray(remote.services) ? remote.services : [];
+  const services = fallback.services.map((base) => {
+    const incoming = remoteServices.find(
+      (candidate) =>
+        candidate.slug === base.slug ||
+        candidate.id === base.id ||
+        (base.slug === 'logistics' && ['logistic', 'DkasuLogistic', 'Dkasu Logistic'].includes(candidate.slug || candidate.id)),
+    );
+    return incoming ? { ...base, ...incoming, id: base.id, slug: base.slug } : base;
+  });
+  return {
+    ...fallback,
+    ...remote,
+    services,
+    sections: Array.isArray(remote.sections) ? remote.sections : [],
+  };
+}
+
+render();
+
+fetch('/api/public')
+  .then((response) => {
+    if (!response.ok) throw new Error('Public content could not be loaded.');
+    return response.json();
+  })
+  .then((data) => {
+    site = mergeSiteData(data.site);
+    items = Array.isArray(data.items) ? data.items : [];
+    render();
+  })
+  .catch(() => {});

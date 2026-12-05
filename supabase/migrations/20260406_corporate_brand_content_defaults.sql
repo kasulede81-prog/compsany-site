@@ -1,0 +1,41 @@
+-- DKASU corporate brand expansion — LOCAL ONLY
+-- Do NOT apply to hosted Supabase without separate owner authorization.
+--
+-- Purpose:
+--   Additive, backward-compatible content alignment for company public_content JSON
+--   and division catalog rows. Does not drop tables, weaken RLS, or expose service-role keys.
+--
+-- Preconditions:
+--   Existing company_* RPCs and RLS remain authoritative for writes.
+--   Review against live schema before any production apply.
+
+-- 1) Optional: record a content-version marker for operators (safe no-op if table missing).
+-- Uncomment only after confirming company_admin_audit or equivalent exists.
+-- insert into company_admin_audit(event, detail)
+-- values ('corporate_brand_defaults_prepared', jsonb_build_object('version', 2, 'date', '2026-04-06'));
+
+-- 2) Recommended operator procedure (manual / admin UI preferred over raw SQL):
+--    a. Sign in as Super Admin or Operations Admin via POS session.
+--    b. Open /admin → Website.
+--    c. Confirm hero, about, contact, founder and slogan fields match
+--       docs/DKASU_APPROVED_CORPORATE_FACT_SHEET.md.
+--    d. Save once so linksVersion becomes 2 and Namasuba / support@waka.ug values are replaced.
+--    e. Confirm public pages show Conerston Plaza, info@dkasu.com, Kasule Denis.
+--
+-- 3) Division identity mapping expected by application mergeSite():
+--    DkasuLogistic  -> Dkasu Logistics (/services/logistics)
+--    Dkasu Global   -> Dkasu Consultants (/services/consultants)
+--    Dkasu Digital  -> operational public division
+--
+-- 4) Permanent HTTP redirect (application layer, already implemented):
+--    /services/logistic -> /services/logistics (301)
+--
+-- 5) No browser-exposed service role changes are included in this file.
+--
+-- ACCEPTANCE CONCLUSION (2026-04-06 local review):
+--   No database schema or RPC changes are required for this corporate release.
+--   Application-layer mergeSite() remaps legacy division ids and outdated contact copy.
+--   Founder / slogan / legal fields persist inside existing company site JSON via
+--   company_admin_upsert_site_content (already used by /api/admin/content).
+--   Prefer one authenticated admin Website save after deploy instead of applying SQL.
+;

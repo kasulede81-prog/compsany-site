@@ -21,6 +21,10 @@ next-env.d.ts
 # Test output
 /coverage/
 
+# Local acceptance tooling
+.venv-accept/
+docs/acceptance-evidence/
+
 # Package-manager logs
 npm-debug.log*
 yarn-debug.log*
