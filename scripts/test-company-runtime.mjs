@@ -46,11 +46,14 @@ const mockEnv = {
   ADMIN_EMAIL: 'owner@example.com',
 };
 
-check('seven divisions present', () => {
+check('seven catalog entries and six public primary divisions', () => {
   assert.equal(__test.services.length, 7);
   assert.ok(__test.publicServiceIds.has('DkasuPOS'));
+  assert.ok(__test.publicServiceIds.has('Dkasu Digital'));
+  assert.ok(__test.publicServiceIds.has('Dkasu Consultants'));
+  assert.ok(__test.publicServiceIds.has('Dkasu Logistics'));
   assert.equal(__test.publicServiceIds.has('Dkasu Global'), false);
-  assert.equal(__test.publicServiceIds.has('Dkasu Digital'), false);
+  assert.equal(__test.publicServiceIds.has('DkasuLogistic'), false);
 });
 
 check('hmac helpers', () => {
@@ -69,13 +72,27 @@ check('config gates', () => {
 });
 
 await checkAsync('public HTML routes', async () => {
-  for (const path of ['/', '/products', '/about', '/contact', '/services/pos']) {
+  for (const path of [
+    '/',
+    '/products',
+    '/about',
+    '/contact',
+    '/services',
+    '/services/pos',
+    '/services/digital',
+    '/services/consultants',
+    '/services/logistics',
+    '/founder',
+    '/insights',
+    '/privacy',
+    '/terms',
+  ]) {
     const res = await handleCompanyRequest(new Request(`https://site.test${path}`), mockEnv, {
       fetchImpl: async () => {
         throw new Error('should not call supabase for static html');
       },
     });
-    assert.equal(res.status, 200);
+    assert.equal(res.status, 200, path);
     assert.match(res.headers.get('content-type') || '', /text\/html/);
     assert.equal(res.headers.get('x-content-type-options'), 'nosniff');
     const body = await res.text();
@@ -85,24 +102,33 @@ await checkAsync('public HTML routes', async () => {
     assert.match(body, /og:title/);
     assert.match(body, /twitter:card/);
     assert.match(body, /lang="en"/);
+    assert.match(body, /Connecting Technology, Business and Global Opportunities|Kasule Denis|DKASU/);
   }
 });
 
-await checkAsync('homepage SEO title and organization graph', async () => {
+await checkAsync('homepage SEO title, SSR body and organization graph', async () => {
   const res = await handleCompanyRequest(new Request('https://www.dkasu.com/'), mockEnv, {
     fetchImpl: async () => {
       throw new Error('no supabase for html');
     },
   });
   const body = await res.text();
-  assert.match(body, /<title>DKASU \| Business Software, POS Systems &amp; IT Solutions Uganda<\/title>|<title>DKASU \| Business Software, POS Systems & IT Solutions Uganda<\/title>/);
-  assert.match(body, /Waka Marketplace Limited/);
+  assert.match(
+    body,
+    /<title>DKASU \| Technology, Commerce &amp; Business Solutions<\/title>|<title>DKASU \| Technology, Commerce & Business Solutions<\/title>/,
+  );
+  assert.match(body, /WAKA Marketplace Limited/);
   assert.match(body, /https:\/\/www\.dkasu\.com\/#organization/);
   assert.match(body, /https:\/\/pos\.dkasu\.com\/#software/);
   assert.match(body, /"@type":"SoftwareApplication"/);
+  assert.match(body, /Kasule Denis/);
   assert.match(body, /Denis Kasule/);
   assert.match(body, /foundingDate":"2025-12"/);
-  assert.doesNotMatch(body, /vision\.dkasu\.com/);
+  assert.match(body, /id="main-content"/);
+  assert.match(body, /Explore Our Divisions/);
+  assert.match(body, /DKASU Consultants/);
+  assert.match(body, /DKASU Logistics/);
+  assert.match(body, /Skip to content/);
 });
 
 await checkAsync('robots and sitemap', async () => {
@@ -117,9 +143,25 @@ await checkAsync('robots and sitemap', async () => {
   const map = await sitemap.text();
   assert.match(map, /<loc>https:\/\/www\.dkasu\.com\/<\/loc>/);
   assert.match(map, /<loc>https:\/\/www\.dkasu\.com\/about<\/loc>/);
+  assert.match(map, /<loc>https:\/\/www\.dkasu\.com\/founder<\/loc>/);
   assert.match(map, /\/services\/pos<\/loc>/);
+  assert.match(map, /\/services\/logistics<\/loc>/);
+  assert.match(map, /\/services\/consultants<\/loc>/);
+  assert.doesNotMatch(map, /\/services\/logistic<\/loc>/);
+  assert.doesNotMatch(map, /\/insights</);
+  assert.doesNotMatch(map, /\/privacy</);
   assert.doesNotMatch(map, /\/admin/);
   assert.doesNotMatch(map, /\/api\//);
+});
+
+await checkAsync('legacy logistic redirect', async () => {
+  const res = await handleCompanyRequest(new Request('https://www.dkasu.com/services/logistic'), mockEnv, {
+    fetchImpl: async () => {
+      throw new Error('redirect must not call supabase');
+    },
+  });
+  assert.equal(res.status, 301);
+  assert.equal(res.headers.get('location'), '/services/logistics');
 });
 
 await checkAsync('unknown public path returns HTML 404', async () => {
@@ -166,8 +208,10 @@ check('whatsapp division routing keys', () => {
   assert.equal(resolveDivisionKey('computer-arena'), 'computer');
   assert.equal(resolveDivisionKey('DkasuLoyalty'), 'loyalty');
   assert.equal(resolveDivisionKey('DkasuVision'), 'vision');
-  assert.equal(resolveDivisionKey('DkasuLogistic'), 'logistic');
+  assert.equal(resolveDivisionKey('DkasuLogistic'), 'logistics');
+  assert.equal(resolveDivisionKey('Dkasu Logistics'), 'logistics');
   assert.equal(resolveDivisionKey('Dkasu Digital'), 'digital');
+  assert.equal(resolveDivisionKey('Dkasu Consultants'), 'consultants');
   assert.equal(resolveDivisionKey('DKASU services'), 'general');
   assert.equal(resolveDivisionKey(''), 'general');
 });
@@ -262,7 +306,7 @@ check('whatsapp helper is embedded in generated public assets', () => {
 await checkAsync('www canonical consistency across SEO surfaces', async () => {
   const { SITE_ORIGIN, sitemapXml, robotsTxt, organizationGraph, BRAND } = await import('../server/seo.mjs');
   assert.equal(SITE_ORIGIN, 'https://www.dkasu.com');
-  assert.equal(BRAND.ogImageStatus, 'pending_1200x630');
+  assert.equal(BRAND.ogImageStatus, 'ready_1200x630');
   assert.deepEqual(BRAND.founderSameAs, ['https://www.linkedin.com/in/kasule-denis-6395b3373']);
   assert.equal(BRAND.italy.formatted, 'Via Bernardino Alimena 31B, 00173 Roma (RM), Italy');
   const map = sitemapXml();
@@ -316,6 +360,12 @@ await checkAsync('GET /api/public uses bootstrap RPC', async () => {
   assert.equal(data.site.heroTitle, 'Hello');
   assert.ok(Array.isArray(data.site.services));
   assert.ok(!data.site.services.some((s) => s.id === 'Dkasu Global'));
+  assert.ok(data.site.services.some((s) => s.id === 'Dkasu Logistics'));
+  assert.ok(data.site.services.some((s) => s.id === 'Dkasu Digital'));
+  assert.ok(data.site.services.some((s) => s.id === 'Dkasu Consultants'));
+  assert.ok(!data.site.services.some((s) => s.id === 'DkasuLogistic'));
+  assert.equal(data.site.contactEmail, 'info@dkasu.com');
+  assert.match(data.site.contactAddress, /Conerston Plaza/);
 });
 
 await checkAsync('inquiry honeypot short-circuits', async () => {

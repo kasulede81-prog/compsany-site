@@ -11,6 +11,9 @@ import {
   ADMIN_JS,
 } from './generated-assets.mjs';
 import { createHmac, createHash, randomUUID } from 'node:crypto';
+import { readFileSync, existsSync } from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import {
   buildSeoHead,
   notFoundPage,
@@ -18,68 +21,69 @@ import {
   sitemapXml,
   resolvePageMeta,
 } from './seo.mjs';
+import { renderPublicAppHtml } from './ssr-public.mjs';
 import {
   isWhatsAppShortLink,
   normalizeWhatsAppDigits,
   WHATSAPP_DEFAULT_DIGITS,
 } from '../lib/whatsapp.mjs';
+import {
+  services,
+  publicServiceIds,
+  defaults,
+  legacyCopy,
+  legacyCopyWave2,
+  legacyServices,
+  siteFieldKeys,
+  resolveServiceId,
+  LEGACY_SERVICE_ID_MAP,
+} from '../lib/corporate/site-defaults.mjs';
+import { isServablePublicPath, PERMANENT_REDIRECTS, normalizePathname } from '../lib/corporate/routes.mjs';
+import { CORPORATE } from '../lib/corporate/facts.mjs';
 
-const services = [
-  { id: 'Dkasu Computer Arena', slug: 'computer-arena', eyebrow: 'COMPUTERS & ACCESSORIES', title: 'Computers for every next step.', summary: 'Shop refurbished and new laptops, desktops and computer accessories through DKASU Computer Arena.', icon: 'monitor', status: 'Current', websiteUrl: 'https://computer.dkasu.com' },
-  { id: 'DkasuPOS', slug: 'pos', eyebrow: 'BUSINESS SOFTWARE', title: 'DKASU POS — run your business with clarity.', summary: 'Offline-first POS and business management for retail, restaurants, pharmacies and supermarkets — sales, inventory, staff, reporting and loyalty.', icon: 'panels', status: 'Current', websiteUrl: 'https://pos.dkasu.com' },
-  { id: 'DkasuLoyalty', slug: 'loyalty', eyebrow: 'BUSINESS SOFTWARE', title: 'Stay connected to your customers.', summary: 'Loyalty software for customer engagement.', icon: 'gift', status: 'Current', websiteUrl: 'https://loyalty.dkasu.com' },
-  // No independent website confirmed for Vision — omit websiteUrl until verified.
-  { id: 'DkasuVision', slug: 'vision', eyebrow: 'CCTV SERVICES', title: 'A clearer view of what matters.', summary: 'CCTV installation services for homes and businesses.', icon: 'camera', status: 'Current', websiteUrl: '' },
-  { id: 'DkasuLogistic', slug: 'logistic', eyebrow: 'SHIPPING & LOGISTICS', title: 'Logistics that keeps business moving.', summary: 'DkasuLogistic provides shipping and logistics services.', icon: 'truck', status: 'In production' },
-  { id: 'Dkasu Global', slug: 'global', eyebrow: 'STUDY & TRAVEL', title: 'Study and travel guidance for Europe.', summary: 'European study and travel consultancy. Overseas job placement is not offered.', icon: 'globe', status: 'Planning' },
-  { id: 'Dkasu Digital', slug: 'digital', eyebrow: 'DIGITAL SERVICES', title: 'Websites and digital services.', summary: 'Website design, development and related digital services.', icon: 'code', status: 'Planning' },
-];
-const publicServiceIds = new Set(['Dkasu Computer Arena', 'DkasuPOS', 'DkasuLoyalty', 'DkasuVision', 'DkasuLogistic']);
-const defaults = {
-  heroKicker: 'DKASU SOFTWARE & BUSINESS SOLUTIONS',
-  heroTitle: 'Business software, computers and IT for Uganda.',
-  heroText: 'DKASU develops practical technology for shops and growing businesses — POS software, computers, website development and IT services — with a contact location in Rome, Italy.',
-  heroImage: '',
-  aboutTitle: 'Technology for people and business.',
-  aboutText: 'DKASU is the commercial brand of Waka Marketplace Limited. We deliver business software and POS systems, computer hardware and IT services, website development, digital loyalty tools and related technology services across Uganda and Italy.',
-  contactTitle: 'What can we help you find?',
-  contactText: 'Tell us what you need and the DKASU team can follow up.',
-  contactWhatsApp: '+256 765 146 177',
-  contactWhatsAppLink: '',
-  contactEmail: 'support@waka.ug',
-  contactInternationalEmail: 'intl@dkasu.com',
-  contactItalyPhone: '+39 353 207 6882',
-  contactItalyAddress: 'Via Bernardino Alimena 31B, 00173 Roma (RM), Italy',
-  contactAddress: 'Namasuba, Entebbe Road, Kampala, Uganda',
-  contactPostal: 'P.O. Box 209034, Namasuba, Entebbe Road, Kampala, Uganda',
-  contactHours: 'Monday–Friday 8:00 AM–6:00 PM · Saturday 10:00 AM–4:00 PM · Sunday closed',
-  footerText: 'DKASU is the commercial brand of Waka Marketplace Limited.',
-  linksVersion: 1,
-  services: services.filter((s) => publicServiceIds.has(s.id)),
-  sections: [],
+const ROOT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const PUBLIC_DIR = path.join(ROOT_DIR, 'public');
+const STATIC_TYPES = {
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.webp': 'image/webp',
+  '.svg': 'image/svg+xml',
+  '.ico': 'image/x-icon',
+  '.txt': 'text/plain; charset=utf-8',
+  '.xml': 'application/xml; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
 };
-const legacyCopy = {
-  heroKicker: 'CONNECTED BY PURPOSE',
-  heroTitle: 'Technology, service and opportunity in motion.',
-  heroText: 'Dkasu brings computers and accessories, CCTV installation and business management software together under WAKA Marketplace Limited, serving Italy and Uganda.',
-  aboutTitle: 'Built around the needs of real business.',
-  aboutText: 'Dkasu is a connected group of technology and service offerings under WAKA Marketplace Limited. Our work spans computers and accessories, CCTV installation, and business management software across Italy and Uganda.',
-  contactTitle: 'Let’s talk about what you need.',
-  contactText: 'Tell us what you are looking for and the Dkasu team can follow up.',
-  footerText: 'Dkasu is part of WAKA Marketplace Limited.',
+
+const isSafePublicAsset = (pathname) => {
+  if (!pathname || pathname.includes('..') || pathname.includes('\\')) return false;
+  return (
+    pathname === '/og-image.png' ||
+    pathname === '/favicon.png' ||
+    pathname === '/favicon.svg' ||
+    pathname === '/favicon.ico' ||
+    pathname.startsWith('/brand/')
+  );
 };
-const legacyServices = {
-  'Dkasu Computer Arena': ['Technology for the way you work.', 'Explore computers and accessories through Dkasu Computer Arena.'],
-  DkasuPOS: ['A point of sale experience for business.', 'DkasuPOS is part of our business management software offering.'],
-  DkasuLoyalty: ['Make every customer connection count.', 'DkasuLoyalty is part of our business management software offering.'],
-  DkasuVision: ['See what matters. Protect what matters.', 'CCTV installation services for customers in our markets.'],
-  DkasuLogistic: ['The next route forward.', 'Future shipping and logistics operations are in planning.'],
+
+const servePublicAsset = (pathname) => {
+  if (!isSafePublicAsset(pathname)) return null;
+  const filePath = path.join(PUBLIC_DIR, pathname.replace(/^\//, ''));
+  if (!filePath.startsWith(PUBLIC_DIR) || !existsSync(filePath)) return null;
+  const ext = path.extname(filePath).toLowerCase();
+  const type = STATIC_TYPES[ext] || 'application/octet-stream';
+  const body = readFileSync(filePath);
+  return new Response(body, {
+    status: 200,
+    headers: {
+      'content-type': type,
+      'cache-control': 'public, max-age=86400',
+      ...SECURITY_HEADERS,
+    },
+  });
 };
-const siteFieldKeys = [
-  'heroKicker', 'heroTitle', 'heroText', 'heroImage', 'aboutTitle', 'aboutText', 'contactTitle', 'contactText',
-  'contactWhatsApp', 'contactWhatsAppLink', 'contactEmail', 'contactInternationalEmail', 'contactItalyPhone',
-  'contactItalyAddress', 'contactAddress', 'contactPostal', 'contactHours', 'footerText',
-];
+
+const isReadMethod = (method) => method === 'GET' || method === 'HEAD';
 
 const SECURITY_HEADERS = {
   'x-content-type-options': 'nosniff',
@@ -99,14 +103,24 @@ const json = (body, status = 200, extraHeaders = {}) =>
     },
   });
 
-const htmlPage = (script, { pathname = '/' } = {}) =>
-  `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">${buildSeoHead(
-    { pathname, isAdmin: script === 'admin' },
-  )}<meta name="theme-color" content="#fffaf5"><link rel="icon" href="${SITE_ICON}"><style>${SITE_CSS}</style></head><body><div id="app"></div><script>const SITE_LOGO_LIGHT=${JSON.stringify(
+const htmlPage = (script, { pathname = '/', site = defaults } = {}) => {
+  const isAdmin = script === 'admin';
+  const ssrBody = isAdmin
+    ? ''
+    : renderPublicAppHtml({
+        pathname,
+        site,
+        logoLight: SITE_LOGO_LIGHT,
+        logoDark: SITE_LOGO_DARK,
+      });
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">${buildSeoHead(
+    { pathname, isAdmin },
+  )}<meta name="theme-color" content="#fffaf5"><link rel="icon" href="${SITE_ICON}"><style>${SITE_CSS}</style></head><body><a class="skip-link" href="#main-content">Skip to content</a><div id="app">${ssrBody}</div><script>const SITE_LOGO_LIGHT=${JSON.stringify(
     SITE_LOGO_LIGHT,
   )},SITE_LOGO_DARK=${JSON.stringify(SITE_LOGO_DARK)},SITE_ICON=${JSON.stringify(SITE_ICON)};${
-    script === 'admin' ? ADMIN_JS : PUBLIC_JS
+    isAdmin ? ADMIN_JS : PUBLIC_JS
   }</script></body></html>`;
+};
 
 const textResponse = (body, contentType, status = 200) =>
   new Response(body, {
@@ -118,12 +132,7 @@ const textResponse = (body, contentType, status = 200) =>
     },
   });
 
-const isPublicHtmlPath = (path) => {
-  if (path === '/' || path === '/products' || path === '/about' || path === '/contact') return true;
-  const match = path.match(/^\/services\/([a-z0-9-]+)$/);
-  if (!match) return false;
-  return services.some((s) => s.slug === match[1] && publicServiceIds.has(s.id));
-};
+const isPublicHtmlPath = (path) => isServablePublicPath(normalizePathname(path));
 
 const POS_COOKIE = 'dkasu_pos_admin';
 
@@ -204,44 +213,81 @@ const apiAdmin = async (req, env, fetchImpl) => posAdmin(posToken(req), env, fet
 const deny = (msg = 'Admin access required') => json({ error: msg }, 403);
 
 const normalizeDivision = (d) => {
-  const base = services.find((s) => s.id === d.id || s.slug === d.slug) || {};
+  const resolvedId = resolveServiceId(d.id);
+  const base =
+    services.find((s) => s.id === resolvedId || s.id === d.id || s.slug === d.slug) ||
+    services.find((s) => s.id === LEGACY_SERVICE_ID_MAP[d.id]) ||
+    {};
   return {
-    id: d.id || base.id,
-    slug: d.slug || base.slug || '',
+    id: base.id || resolvedId || d.id,
+    slug: base.slug || d.slug || '',
+    displayName: base.displayName || base.id || d.id,
     eyebrow: d.eyebrow || base.eyebrow || '',
     title: d.title || base.title || '',
     summary: d.summary || base.summary || '',
+    fullDescription: base.fullDescription || d.fullDescription || d.summary || '',
+    offerings: base.offerings || [],
     icon: d.icon || base.icon || '',
-    status: d.status || base.status || 'Current',
-    websiteUrl: d.websiteUrl ?? d.website_url ?? base.websiteUrl ?? '',
+    status: base.status || d.status || 'Current',
+    websiteUrl: base.websiteUrl || d.websiteUrl || d.website_url || '',
+    websiteVerified: base.websiteVerified ?? null,
+    kind: base.kind || 'primary',
+    disclaimers: base.disclaimers || [],
+    enquiryContext: base.enquiryContext || base.slug || '',
     showcaseTier: d.showcaseTier || d.showcase_tier || base.showcaseTier || 'standard',
-    sortOrder: d.sortOrder ?? d.sort_order ?? 0,
+    sortOrder: d.sortOrder ?? d.sort_order ?? base.sortOrder ?? 0,
   };
 };
 
 const mergeSite = (saved = {}, divisionRows = null) => {
   const next = { ...defaults, ...(saved && typeof saved === 'object' ? saved : {}) };
   for (const [key, old] of Object.entries(legacyCopy)) if (next[key] === old) next[key] = defaults[key];
-  const catalog =
-    Array.isArray(divisionRows) && divisionRows.length
-      ? divisionRows.map(normalizeDivision)
-      : services.filter((s) => publicServiceIds.has(s.id));
+  for (const [key, old] of Object.entries(legacyCopyWave2)) if (next[key] === old) next[key] = defaults[key];
+  // Force approved corporate contacts when outdated bootstrap values remain.
+  if (!next.contactEmail || next.contactEmail === 'support@waka.ug') next.contactEmail = CORPORATE.emailCorporate;
+  if (!next.contactAddress || /Namasuba/i.test(next.contactAddress)) next.contactAddress = CORPORATE.uganda.physical;
+  if (!next.contactPostal || /Namasuba/i.test(next.contactPostal)) next.contactPostal = CORPORATE.uganda.postal;
+  if (!next.founderName) next.founderName = CORPORATE.founder.primaryName;
+  if (!next.founderBio) next.founderBio = CORPORATE.founder.biography;
+  if (!next.slogan) next.slogan = CORPORATE.slogan;
+  if (!next.legalName || /Waka Marketplace Limited/i.test(next.legalName) && next.legalName !== CORPORATE.legalName) {
+    next.legalName = CORPORATE.legalName;
+  }
+
+  const fromDb =
+    Array.isArray(divisionRows) && divisionRows.length ? divisionRows.map(normalizeDivision) : [];
+  const byId = new Map(fromDb.map((s) => [s.id, s]));
+  // Always expose the full approved public catalog; DB rows may patch display fields.
+  const catalog = services
+    .filter((s) => publicServiceIds.has(s.id))
+    .map((s) => ({ ...s, ...(byId.get(s.id) || {}) }));
+
   const edits = Array.isArray(saved.services) ? saved.services : [];
   next.services = catalog.map((s) => {
-    const edit = edits.find((x) => x.id === s.id) || {};
-    const old = legacyServices[s.id];
+    const edit =
+      edits.find((x) => resolveServiceId(x.id) === s.id || x.id === s.id) ||
+      edits.find((x) => LEGACY_SERVICE_ID_MAP[x.id] === s.id) ||
+      {};
+    const old = legacyServices[s.id] || legacyServices[Object.keys(LEGACY_SERVICE_ID_MAP).find((k) => LEGACY_SERVICE_ID_MAP[k] === s.id)];
     return {
       ...s,
       title: edit.title && edit.title !== old?.[0] ? String(edit.title).slice(0, 120) : s.title,
       summary: edit.summary && edit.summary !== old?.[1] ? String(edit.summary).slice(0, 500) : s.summary,
-      websiteUrl: saved.linksVersion ? edit.websiteUrl ?? s.websiteUrl : edit.websiteUrl || s.websiteUrl,
+      websiteUrl:
+        Number(saved.linksVersion) >= 1 ? edit.websiteUrl ?? s.websiteUrl : edit.websiteUrl || s.websiteUrl,
       eyebrow: s.eyebrow,
       icon: s.icon,
       status: s.status,
       slug: s.slug,
+      displayName: s.displayName || s.id,
+      fullDescription: s.fullDescription,
+      offerings: s.offerings || [],
+      disclaimers: s.disclaimers || [],
+      kind: s.kind,
     };
   });
   if (!Array.isArray(next.sections)) next.sections = [];
+  next.linksVersion = Math.max(Number(next.linksVersion) || 0, 2);
   return next;
 };
 
@@ -308,11 +354,31 @@ const createInquiry = async (request, env, body, fetchImpl) => {
   if (body.website) return json({ ok: true });
   const name = String(body.name || '').trim().slice(0, 120);
   const email = String(body.email || '').trim().toLowerCase().slice(0, 200);
-  const message = String(body.message || '').trim().slice(0, 2000);
-  const interest = String(body.interest || '').trim().slice(0, 100);
-  const market = String(body.market || '').trim().slice(0, 50);
-  if (!name || !/^\S+@\S+\.\S+$/.test(email) || message.length < 10) {
+  const phone = String(body.phone || '').trim().slice(0, 40);
+  const organization = String(body.organization || '').trim().slice(0, 120);
+  const subject = String(body.subject || '').trim().slice(0, 160);
+  const productCategory = String(body.productCategory || '').trim().slice(0, 120);
+  const quantity = String(body.quantity || '').trim().slice(0, 80);
+  const destination = String(body.destination || '').trim().slice(0, 80);
+  const interest = resolveServiceId(String(body.interest || '').trim()).slice(0, 100);
+  const market = String(body.market || body.destination || '').trim().slice(0, 50);
+  const extraContext = [
+    phone ? `Phone/WhatsApp: ${phone}` : '',
+    organization ? `Organization: ${organization}` : '',
+    subject ? `Subject: ${subject}` : '',
+    productCategory ? `Product category: ${productCategory}` : '',
+    quantity ? `Estimated quantity: ${quantity}` : '',
+    destination ? `Destination: ${destination}` : '',
+  ]
+    .filter(Boolean)
+    .join('\n');
+  const rawMessage = String(body.message || '').trim().slice(0, 2000);
+  const message = extraContext ? `${extraContext}\n\n${rawMessage}`.slice(0, 2000) : rawMessage;
+  if (!name || !/^\S+@\S+\.\S+$/.test(email) || rawMessage.length < 10) {
     return json({ error: 'Please add your name, a valid email and a message of at least 10 characters.' }, 400);
+  }
+  if (body.privacyAck === false || body.privacyAck === 'false') {
+    return json({ error: 'Please acknowledge the privacy notice before sending.' }, 400);
   }
   const ts = Math.floor(Date.now() / 1000);
   const nonce = randomUUID();
@@ -376,22 +442,71 @@ export async function handleCompanyRequest(request, envInput = process.env, opti
   const env = getEnv(envInput);
   const fetchImpl = options.fetchImpl || fetch;
   const url = new URL(request.url);
-  const path = url.pathname;
+  const path = normalizePathname(url.pathname);
 
-  if (path === '/robots.txt' && request.method === 'GET') {
+  const redirectTarget = PERMANENT_REDIRECTS[path] || PERMANENT_REDIRECTS[url.pathname];
+  if (redirectTarget && isReadMethod(request.method)) {
+    return new Response(null, {
+      status: 301,
+      headers: {
+        location: redirectTarget,
+        'cache-control': 'public, max-age=86400',
+        ...SECURITY_HEADERS,
+      },
+    });
+  }
+
+  if (isReadMethod(request.method)) {
+    const asset = servePublicAsset(path);
+    if (asset) {
+      if (request.method === 'HEAD') {
+        return new Response(null, { status: asset.status, headers: asset.headers });
+      }
+      return asset;
+    }
+  }
+
+  if (path === '/robots.txt' && isReadMethod(request.method)) {
     return textResponse(robotsTxt(), 'text/plain; charset=utf-8');
   }
-  if (path === '/sitemap.xml' && request.method === 'GET') {
+  if (path === '/sitemap.xml' && isReadMethod(request.method)) {
     return textResponse(sitemapXml(), 'application/xml; charset=utf-8');
   }
 
-  if (isPublicHtmlPath(path)) {
-    return htmlResponse(htmlPage('public', { pathname: path }));
+  if (isPublicHtmlPath(path) && isReadMethod(request.method)) {
+    // SSR uses approved corporate defaults so crawlers see content without JS and
+    // without a Supabase round-trip. Client public.js hydrates from /api/public.
+    const page = htmlPage('public', { pathname: path, site: defaults });
+    if (request.method === 'HEAD') {
+      return new Response(null, {
+        status: 200,
+        headers: {
+          'content-type': 'text/html; charset=utf-8',
+          'cache-control': 'no-store',
+          ...SECURITY_HEADERS,
+        },
+      });
+    }
+    return htmlResponse(page);
   }
 
-  if (path.startsWith('/services/') || (!path.startsWith('/api') && !path.startsWith('/admin') && request.method === 'GET')) {
+  if (
+    path.startsWith('/services/') ||
+    (!path.startsWith('/api') && !path.startsWith('/admin') && isReadMethod(request.method))
+  ) {
     // Unknown public paths: HTML 404 (do not leak API JSON to browsers / crawlers).
-    if (!path.startsWith('/api') && path !== '/favicon.ico') {
+    if (!path.startsWith('/api')) {
+      if (request.method === 'HEAD') {
+        return new Response(null, {
+          status: 404,
+          headers: {
+            'content-type': 'text/html; charset=utf-8',
+            'cache-control': 'no-store',
+            'x-robots-tag': 'noindex, nofollow',
+            ...SECURITY_HEADERS,
+          },
+        });
+      }
       return htmlResponse(notFoundPage({ css: SITE_CSS, logoSrc: SITE_LOGO_LIGHT }), {
         admin: true,
         status: 404,
@@ -525,12 +640,16 @@ export async function handleCompanyRequest(request, envInput = process.env, opti
         const body = await request.json();
         const next = { ...defaults, ...body };
         next.services = services.map((s) => {
-          const edit = (Array.isArray(body.services) ? body.services : []).find((x) => x.id === s.id) || {};
+          const edit =
+            (Array.isArray(body.services) ? body.services : []).find(
+              (x) => resolveServiceId(x.id) === s.id || x.id === s.id,
+            ) || {};
           return {
-            ...s,
+            id: s.id,
+            slug: s.slug,
             title: String(edit.title || s.title).slice(0, 120),
             summary: String(edit.summary || s.summary).slice(0, 500),
-            websiteUrl: validUrl(edit.websiteUrl) ? String(edit.websiteUrl || '').slice(0, 500) : '',
+            websiteUrl: validUrl(edit.websiteUrl) ? String(edit.websiteUrl || '').slice(0, 500) : s.websiteUrl || '',
           };
         });
         next.sections = Array.isArray(body.sections)
@@ -540,8 +659,8 @@ export async function handleCompanyRequest(request, envInput = process.env, opti
               text: String(x.text || '').slice(0, 1000),
             }))
           : [];
-        for (const key of siteFieldKeys) next[key] = String(body[key] ?? defaults[key]).slice(0, 2000);
-        next.linksVersion = 1;
+        for (const key of siteFieldKeys) next[key] = String(body[key] ?? defaults[key]).slice(0, key === 'founderBio' ? 5000 : 2000);
+        next.linksVersion = 2;
         if (!validUrl(next.heroImage)) next.heroImage = '';
         if (!isWhatsAppShortLink(next.contactWhatsAppLink)) next.contactWhatsAppLink = '';
         {
@@ -668,4 +787,7 @@ export const __test = {
   isWhatsAppShortLink,
   normalizeWhatsAppDigits,
   WHATSAPP_DEFAULT_DIGITS,
+  PERMANENT_REDIRECTS,
+  defaults,
+  CORPORATE,
 };
